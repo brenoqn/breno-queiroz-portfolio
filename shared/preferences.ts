@@ -24,8 +24,10 @@ export function localizeUrl(url: string, locale: Locale): string {
   let localizedPath: string;
 
   if (locale === "en") {
-    if (path.startsWith("/en/projects/")) {
+    if (path.startsWith("/en/projects/") || path === "/en/resume") {
       localizedPath = path;
+    } else if (path === "/curriculo") {
+      localizedPath = "/en/resume";
     } else if (path.startsWith("/projetos/")) {
       localizedPath = path.replace(/^\/projetos\//, "/en/projects/");
     } else {
@@ -33,7 +35,9 @@ export function localizeUrl(url: string, locale: Locale): string {
     }
   } else if (path.startsWith("/en/projects/")) {
     localizedPath = path.replace(/^\/en\/projects\//, "/projetos/");
-  } else if (path.startsWith("/projetos/")) {
+  } else if (path === "/en/resume") {
+    localizedPath = "/curriculo";
+  } else if (path.startsWith("/projetos/") || path === "/curriculo") {
     localizedPath = path;
   } else {
     localizedPath = "/";

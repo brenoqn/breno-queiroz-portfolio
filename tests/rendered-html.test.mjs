@@ -264,15 +264,20 @@ test("keeps navigation, language switching, and public contact locale-safe", asy
   assert.match(header, /projectHref\(this\.alternateLocale, this\.currentProjectSlug\)/);
   assert.match(header, /localeService\.setLocale\(this\.alternateLocale\)/);
   assert.match(header, /mobile-navigation/);
-  assert.equal(routes.match(/canActivate: \[localePreferenceGuard\]/g)?.length, 4);
+  assert.equal(routes.match(/canActivate: \[localePreferenceGuard\]/g)?.length, 6);
+  assert.match(routes, /path: "curriculo"/);
+  assert.match(routes, /path: "en\/resume"/);
+  assert.match(header, /resumeHref\(this\.locale\)/);
   assert.match(localeService, /new RedirectCommand/);
   assert.match(localeService, /replaceUrl: true/);
   assert.match(caseTemplate, /\[currentProjectSlug\]="project\.slug"/);
   assert.match(caseTemplate, /project\.appAccess === "protected"/);
-  assert.match(homePage, /brenoqn01@gmail\.com/);
-  assert.match(homePage, /linkedin\.com\/in\/brenoqn/);
-  assert.match(homePage, /github\.com\/brenoqn/);
+  assert.match(homePage, /contactChannels\.email/);
+  assert.match(content, /email: "brenoqn01@gmail\.com"/);
+  assert.match(content, /linkedin\.com\/in\/brenoqn/);
+  assert.match(content, /github\.com\/brenoqn/);
   assert.match(home, /mailto:/);
+  assert.match(home, /\[routerLink\]="resumePath"/);
   assert.match(home, /rel="noopener noreferrer"/);
   assert.doesNotMatch(content, /Contato em preparação|Contact in progress/);
 });
@@ -417,19 +422,46 @@ test("publishes factual experience and safe runtime assets only", async () => {
   assert.ok(publicFiles.includes("garage-dashboard.webp"));
   assert.ok(publicFiles.includes("memoriar-search.webp"));
   assert.equal(publicFiles.some((file) => /\.pdf$/i.test(file)), false);
-  assert.doesNotMatch(shippedText, /\+?55\s*\(?34\)?|99894/);
+  // The public WhatsApp number lives only in the shared contact channels.
+  assert.match(content, /whatsapp: \{ number: "5534998940198"/);
+  assert.doesNotMatch(home, /99894|5534998940198/);
   assert.doesNotMatch(shippedText, /breno_cv\.pdf/i);
+});
+
+test("keeps the résumé locale-safe and printable from shared content", async () => {
+  const [resumePage, resumeTemplate, preferences, css] = await Promise.all([
+    readFile(new URL("../apps/web/src/app/pages/resume.page.ts", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/src/app/pages/resume.page.html", import.meta.url), "utf8"),
+    readFile(new URL("../shared/preferences.ts", import.meta.url), "utf8"),
+    readFile(new URL("../app/globals.css", import.meta.url), "utf8"),
+  ]);
+  const { localizeUrl } = await import("../shared/preferences.ts");
+
+  assert.equal(localizeUrl("/curriculo", "en"), "/en/resume");
+  assert.equal(localizeUrl("/en/resume", "pt"), "/curriculo");
+  assert.equal(localizeUrl("/curriculo", "pt"), "/curriculo");
+  assert.match(preferences, /"\/en\/resume"/);
+  assert.match(resumePage, /resumeProfile/);
+  assert.match(resumePage, /experience\.filter\(\(item\) => item\.published\)/);
+  assert.match(resumePage, /defaultView\?\.print\(\)/);
+  assert.match(resumeTemplate, /\[alternatePath\]="alternatePath"/);
+  assert.match(resumeTemplate, /@if \(profile\.education\.length\)/);
+  assert.match(resumeTemplate, /@if \(contact\.whatsapp; as whatsapp\)/);
+  assert.match(css, /@media print/);
+  assert.match(css, /size: A4/);
 });
 
 test("prerenders route documents with route-specific social metadata", async () => {
   const read = (path) =>
     readFile(new URL(`../public/angular/${path}`, import.meta.url), "utf8");
-  const [root, en, garage, memoriarEn, meoovo] = await Promise.all([
+  const [root, en, garage, memoriarEn, meoovo, resumePt, resumeEn] = await Promise.all([
     read("index.html"),
     read("en/index.html"),
     read("projetos/garage/index.html"),
     read("en/projects/memoriar/index.html"),
     read("projetos/meoovo/index.html"),
+    read("curriculo/index.html"),
+    read("en/resume/index.html"),
   ]);
 
   assert.match(root, /<link rel="canonical" href="https:\/\/bqtech\.com\.br\/"/);
@@ -444,7 +476,13 @@ test("prerenders route documents with route-specific social metadata", async () 
   assert.match(meoovo, /<title>MeoOvo — Breno Queiroz<\/title>/);
   assert.match(meoovo, /og\/meoovo-pt\.png/);
 
-  for (const html of [en, garage, memoriarEn]) {
+  assert.match(resumePt, /<title>Currículo — Breno Queiroz<\/title>/);
+  assert.match(resumePt, /<link rel="canonical" href="https:\/\/bqtech\.com\.br\/curriculo">/);
+  assert.match(resumePt, /hreflang="en" href="https:\/\/bqtech\.com\.br\/en\/resume"/);
+  assert.match(resumeEn, /<html lang="en"/);
+  assert.match(resumeEn, /<title>Resume — Breno Queiroz<\/title>/);
+
+  for (const html of [en, garage, memoriarEn, resumePt, resumeEn]) {
     assert.match(html, /<app-root/);
     assert.match(html, /application\/ld\+json/);
   }

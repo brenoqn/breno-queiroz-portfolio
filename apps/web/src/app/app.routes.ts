@@ -1,6 +1,7 @@
 import { Routes } from "@angular/router";
 import { CaseStudyPage } from "./pages/case-study.page";
 import { HomePage } from "./pages/home.page";
+import { ResumePage } from "./pages/resume.page";
 import { localePreferenceGuard } from "./services/locale.service";
 
 export const routes: Routes = [
@@ -31,6 +32,20 @@ export const routes: Routes = [
     component: CaseStudyPage,
     canActivate: [localePreferenceGuard],
     data: { locale: "en" },
+  },
+  {
+    path: "curriculo",
+    component: ResumePage,
+    canActivate: [localePreferenceGuard],
+    data: { locale: "pt" },
+    title: "Currículo — Breno Queiroz",
+  },
+  {
+    path: "en/resume",
+    component: ResumePage,
+    canActivate: [localePreferenceGuard],
+    data: { locale: "en" },
+    title: "Resume — Breno Queiroz",
   },
   {
     path: "**",

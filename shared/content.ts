@@ -53,6 +53,11 @@ export interface Project {
   coverFlow: ProjectFlowStep[];
 }
 
+export interface ExperienceHighlight {
+  name: LocalizedText;
+  summary: LocalizedText;
+}
+
 export interface ExperienceEntry {
   index: string;
   company: string;
@@ -60,6 +65,7 @@ export interface ExperienceEntry {
   period: string;
   /** Current role: the period is shown as "<period> — Atual/Present". */
   current?: boolean;
+  location?: LocalizedText;
   role: LocalizedText;
   focus: LocalizedText;
   journey?: LocalizedText[];
@@ -68,11 +74,14 @@ export interface ExperienceEntry {
   contribution: LocalizedText;
   /** Optional: hidden when there is no concrete, stated result yet. */
   outcome?: LocalizedText;
+  /** Main projects inside the role, shown in the details and on the résumé. */
+  highlights?: ExperienceHighlight[];
   technologies: string[];
   published: boolean;
 }
 
 export type CapabilityContextKey =
+  | "maqnelson"
   | "maxicon"
   | "evoluum"
   | "galinheiro"
@@ -95,6 +104,7 @@ export interface CapabilityGroup {
 }
 
 export const capabilityContexts: CapabilityContext[] = [
+  { key: "maqnelson", label: "Maqnelson", kind: "experience" },
   { key: "maxicon", label: "Maxicon", kind: "experience" },
   { key: "evoluum", label: "Evoluum", kind: "experience" },
   { key: "galinheiro", label: "Galinheiro", kind: "project" },
@@ -1035,30 +1045,69 @@ export const experience: ExperienceEntry[] = [
     company: "GRUPO MAQNELSON",
     period: "2026",
     current: true,
+    location: {
+      pt: "Uberlândia, MG · Presencial",
+      en: "Uberlândia, Brazil · On-site",
+    },
     role: { pt: "Desenvolvedor Full Stack", en: "Full-Stack Developer" },
     focus: {
       pt: "Incentivos e campanhas comerciais",
       en: "Sales incentives and commercial campaigns",
     },
     context: {
-      pt: "Desenvolvimento e evolução de soluções corporativas para gestão de incentivos e campanhas comerciais.",
-      en: "Building and evolving enterprise solutions for managing sales incentives and commercial campaigns.",
+      pt: "Desenvolvimento e evolução de soluções corporativas para gestão de incentivos e campanhas comerciais, com foco na digitalização de processos comerciais, automação de fluxos operacionais e integração de sistemas.",
+      en: "Building and evolving enterprise solutions for managing sales incentives and commercial campaigns, focused on digitalizing commercial processes, automating operational workflows, and integrating corporate systems.",
     },
     responsibility: {
       pt: "Módulos full stack com C#, .NET 10, React e PostgreSQL, incluindo APIs REST, regras de negócio, modelagem de entidades, migrations com Entity Framework Core e contratos de integração entre frontend e backend.",
       en: "Full-stack modules built with C#, .NET 10, React, and PostgreSQL, covering REST APIs, business rules, entity modeling, Entity Framework Core migrations, and frontend–backend integration contracts.",
     },
     contribution: {
-      pt: "Estruturação de integrações com TOTVS Protheus, Microsoft Fabric e Microsoft Graph, com autenticação delegada via Microsoft Entra ID; auditoria e persistência de comunicações com o padrão Outbox; e evolução da arquitetura das aplicações.",
-      en: "Integrations with TOTVS Protheus, Microsoft Fabric, and Microsoft Graph, with delegated authentication through Microsoft Entra ID; auditing and message persistence with the Outbox pattern; and evolution of the application architecture.",
+      pt: "Estruturação de integrações com TOTVS Protheus, Microsoft Fabric e Microsoft Graph, com autenticação delegada via Microsoft Entra ID; auditoria e persistência de comunicações com o padrão Outbox; automação de fluxos com n8n; e evolução da arquitetura das aplicações.",
+      en: "Integrations with TOTVS Protheus, Microsoft Fabric, and Microsoft Graph, with delegated authentication through Microsoft Entra ID; auditing and message persistence with the Outbox pattern; workflow automation with n8n; and evolution of the application architecture.",
     },
-    technologies: ["C#", ".NET 10", "React", "PostgreSQL", "Entity Framework Core", "TOTVS Protheus", "Microsoft Graph"],
+    outcome: {
+      pt: "Soluções escaláveis, boas práticas de código e melhoria contínua dos processos internos de negócio, em um ambiente corporativo colaborativo.",
+      en: "Scalable software solutions, clean code practices, and continuous improvement of internal business processes in a collaborative enterprise environment.",
+    },
+    highlights: [
+      {
+        name: { pt: "Incentivos", en: "Incentives" },
+        summary: {
+          pt: "Gestão de incentivos comerciais: funcionalidades em React e .NET, regras de negócio e hierarquias de aprovação.",
+          en: "Commercial incentive management: React and .NET features, business rules, and approval hierarchies.",
+        },
+      },
+      {
+        name: { pt: "Campanhas", en: "Campaigns" },
+        summary: {
+          pt: "Gestão de campanhas comerciais: criação, acompanhamento e gestão, com orquestração de fluxos via n8n.",
+          en: "Commercial campaign management: creation, tracking, and management, with workflow orchestration through n8n.",
+        },
+      },
+    ],
+    technologies: [
+      "C#",
+      ".NET 10",
+      "ASP.NET Core",
+      "React",
+      "PostgreSQL",
+      "Entity Framework Core",
+      "REST APIs",
+      "TOTVS Protheus",
+      "Microsoft Fabric",
+      "Microsoft Graph",
+      "Microsoft Entra ID",
+      "n8n",
+      "Docker",
+    ],
     published: true,
   },
   {
     index: "02",
     company: "MAXICON SISTEMAS",
     period: "2024 — 2026",
+    location: { pt: "Remoto", en: "Remote" },
     role: { pt: "Desenvolvedor Full Stack", en: "Full-Stack Developer" },
     focus: {
       pt: "Modernização do ERP Maxys",
@@ -1133,6 +1182,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       { pt: "UX/UI", en: "UX/UI" },
     ],
     evidence: {
+      maqnelson: { pt: "Processos comerciais", en: "Commercial processes" },
       evoluum: { pt: "UX → Figma → produto", en: "UX → Figma → product" },
       galinheiro: { pt: "Concepção do sistema", en: "System design" },
       garage: { pt: "Produto e experiência", en: "Product and experience" },
@@ -1148,10 +1198,12 @@ export const capabilityGroups: CapabilityGroup[] = [
     },
     items: [
       { pt: "Angular", en: "Angular" },
+      { pt: "React", en: "React" },
       { pt: "TypeScript", en: "TypeScript" },
       { pt: "Micro Frontends", en: "Micro Frontends" },
     ],
     evidence: {
+      maqnelson: { pt: "React · interfaces responsivas", en: "React · responsive interfaces" },
       maxicon: { pt: "Angular · Micro Frontends", en: "Angular · Micro Frontends" },
       evoluum: { pt: "Angular · jornada de compra", en: "Angular · purchase journey" },
       garage: { pt: "Angular · PWA", en: "Angular · PWA" },
@@ -1168,9 +1220,11 @@ export const capabilityGroups: CapabilityGroup[] = [
     items: [
       { pt: "Java", en: "Java" },
       { pt: "Spring Boot", en: "Spring Boot" },
+      { pt: "C# · .NET", en: "C# · .NET" },
       { pt: "APIs REST", en: "REST APIs" },
     ],
     evidence: {
+      maqnelson: { pt: "C# · .NET 10 · EF Core", en: "C# · .NET 10 · EF Core" },
       maxicon: { pt: "Java · Spring Boot · APIs REST", en: "Java · Spring Boot · REST APIs" },
       evoluum: { pt: "Integração REST", en: "REST integration" },
       galinheiro: { pt: "ESP32 · MQTT · Home Assistant", en: "ESP32 · MQTT · Home Assistant" },
@@ -1187,10 +1241,12 @@ export const capabilityGroups: CapabilityGroup[] = [
     },
     items: [
       { pt: "Oracle", en: "Oracle" },
+      { pt: "PostgreSQL", en: "PostgreSQL" },
       { pt: "SQL", en: "SQL" },
       { pt: "Modelagem relacional", en: "Relational modeling" },
     ],
     evidence: {
+      maqnelson: { pt: "PostgreSQL · Microsoft Fabric", en: "PostgreSQL · Microsoft Fabric" },
       maxicon: { pt: "Oracle", en: "Oracle" },
       garage: { pt: "Persistência local", en: "Local persistence" },
       memoriar: { pt: "Dados · contratos compartilhados", en: "Data · shared contracts" },
@@ -1209,6 +1265,7 @@ export const capabilityGroups: CapabilityGroup[] = [
       { pt: "Docker", en: "Docker" },
     ],
     evidence: {
+      maqnelson: { pt: "Git · Docker", en: "Git · Docker" },
       maxicon: { pt: "Homologação e implantação", en: "Validation and deployment" },
       memoriar: { pt: "Containers e publicação", en: "Containers and delivery" },
     },
@@ -1225,6 +1282,7 @@ export const v2Copy = {
       lab: "BQTECH Lab",
       about: "Sobre",
       contact: "Contato",
+      resume: "Currículo",
       language: "EN",
       languageLabel: "Ver portfólio em inglês",
       lightThemeLabel: "Ativar tema claro",
@@ -1241,6 +1299,7 @@ export const v2Copy = {
       body: "Crio produtos digitais completos, combinando engenharia de software, UX e execução ponta a ponta para transformar problemas reais em experiências claras, rápidas e bem construídas.",
       primary: "Ver projetos",
       secondary: "Iniciar um projeto",
+      resume: "Ver currículo",
       scroll: "Scroll",
       scrollLabel: "Ir para projetos",
     },
@@ -1266,6 +1325,7 @@ export const v2Copy = {
       present: "Atual",
       showDetails: "Ver detalhes",
       hideDetails: "Ocultar detalhes",
+      highlights: "Projetos principais",
     },
     capabilities: {
       eyebrow: "Competências",
@@ -1326,7 +1386,29 @@ export const v2Copy = {
       email: "Enviar e-mail",
       linkedin: "LinkedIn",
       github: "GitHub",
-      resume: "Baixar currículo",
+      resume: "Ver currículo",
+      resumeHint: "Versão web, pronta para PDF",
+      whatsapp: "WhatsApp",
+      whatsappMessage: "Olá, Breno! Vim pelo seu portfólio.",
+    },
+    resume: {
+      eyebrow: "Currículo",
+      back: "Voltar ao portfólio",
+      print: "Salvar PDF",
+      printHint: "Abre o diálogo de impressão do navegador; escolha “Salvar como PDF”.",
+      contact: "Contato",
+      summary: "Resumo",
+      experience: "Experiência",
+      highlights: "Projetos principais",
+      projects: "Projetos",
+      skills: "Competências",
+      education: "Formação",
+      languages: "Idiomas",
+      certifications: "Certificações",
+      stack: "Stack",
+      openCase: "Ver case",
+      credential: "Ver credencial",
+      portfolio: "Portfólio",
     },
     footer: {
       note: "Design, engenharia e produto — da ideia à operação.",
@@ -1342,6 +1424,7 @@ export const v2Copy = {
       lab: "BQTECH Lab",
       about: "About",
       contact: "Contact",
+      resume: "Resume",
       language: "PT",
       languageLabel: "View portfolio in Portuguese",
       lightThemeLabel: "Switch to light theme",
@@ -1358,6 +1441,7 @@ export const v2Copy = {
       body: "I build complete digital products by combining software engineering, UX, and end-to-end execution to turn real problems into clear, fast, well-crafted experiences.",
       primary: "View projects",
       secondary: "Start a project",
+      resume: "View resume",
       scroll: "Scroll",
       scrollLabel: "Scroll to projects",
     },
@@ -1383,6 +1467,7 @@ export const v2Copy = {
       present: "Present",
       showDetails: "Show details",
       hideDetails: "Hide details",
+      highlights: "Key projects",
     },
     capabilities: {
       eyebrow: "Capabilities",
@@ -1443,7 +1528,29 @@ export const v2Copy = {
       email: "Send an email",
       linkedin: "LinkedIn",
       github: "GitHub",
-      resume: "Download CV",
+      resume: "View resume",
+      resumeHint: "Web version, ready for PDF",
+      whatsapp: "WhatsApp",
+      whatsappMessage: "Hi Breno! I found you through your portfolio.",
+    },
+    resume: {
+      eyebrow: "Resume",
+      back: "Back to portfolio",
+      print: "Save PDF",
+      printHint: "Opens the browser print dialog; choose “Save as PDF”.",
+      contact: "Contact",
+      summary: "Summary",
+      experience: "Experience",
+      highlights: "Key projects",
+      projects: "Projects",
+      skills: "Skills",
+      education: "Education",
+      languages: "Languages",
+      certifications: "Certifications",
+      stack: "Stack",
+      openCase: "Open case",
+      credential: "View credential",
+      portfolio: "Portfolio",
     },
     footer: {
       note: "Design, engineering, and product — from idea to operation.",
@@ -1661,6 +1768,10 @@ export function projectHref(locale: Locale, slug: string) {
   return locale === "pt" ? `/projetos/${slug}` : `/en/projects/${slug}`;
 }
 
+export function resumeHref(locale: Locale) {
+  return locale === "pt" ? "/curriculo" : "/en/resume";
+}
+
 export function homeHref(locale: Locale) {
   return locale === "pt" ? "/" : "/en";
 }
@@ -1675,6 +1786,113 @@ export function getNextProject(slug: string): Project {
 
   return projects[nextIndex];
 }
+
+// --- Public contact channels and résumé profile ---
+
+export interface WhatsappContact {
+  /** Digits only, country code included (E.164 without "+"). */
+  number: string;
+  /** Number as shown on the page. */
+  display: string;
+}
+
+export interface ContactChannels {
+  email: string;
+  linkedinUrl: string;
+  githubUrl: string;
+  /** Hidden everywhere while null. Publishing a number makes it public. */
+  whatsapp: WhatsappContact | null;
+}
+
+export const contactChannels: ContactChannels = {
+  email: "brenoqn01@gmail.com",
+  linkedinUrl: "https://www.linkedin.com/in/brenoqn/",
+  githubUrl: "https://github.com/brenoqn",
+  whatsapp: { number: "5534998940198", display: "+55 34 99894-0198" },
+};
+
+export function whatsappHref(contact: WhatsappContact, message?: string): string {
+  const base = `https://wa.me/${contact.number}`;
+  return message ? `${base}?text=${encodeURIComponent(message)}` : base;
+}
+
+/** Strips the protocol and trailing slash for display: "github.com/brenoqn". */
+export function displayUrl(url: string): string {
+  return url.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+}
+
+export interface EducationEntry {
+  course: LocalizedText;
+  institution: string;
+  period: string;
+  status?: LocalizedText;
+}
+
+export interface LanguageEntry {
+  name: LocalizedText;
+  level: LocalizedText;
+}
+
+export interface CertificationEntry {
+  name: string;
+  issuer: string;
+  year?: string;
+  url?: string;
+}
+
+export interface ResumeProfile {
+  name: string;
+  headline: LocalizedText;
+  location: LocalizedText;
+  summary: LocalizedText;
+  /** Empty lists keep their résumé sections hidden. */
+  education: EducationEntry[];
+  languages: LanguageEntry[];
+  certifications: CertificationEntry[];
+}
+
+export const resumeProfile: ResumeProfile = {
+  name: "Breno Queiroz",
+  headline: {
+    pt: "Software Engineer · Desenvolvedor Full Stack",
+    en: "Software Engineer · Full-Stack Developer",
+  },
+  location: { pt: "Uberlândia, MG, Brasil", en: "Uberlândia, MG, Brazil" },
+  summary: {
+    pt: "Software Engineer com mais de 5 anos de experiência em sistemas corporativos, produtos digitais e engenharia de interface. Combino engenharia de software, UX e execução ponta a ponta para transformar problemas reais em produtos claros, rápidos e bem construídos — da decisão de produto à publicação e operação.",
+    en: "Software Engineer with 5+ years of experience across enterprise systems, digital products, and interface engineering. I combine software engineering, UX, and end-to-end execution to turn real problems into clear, fast, well-crafted products — from product decisions to delivery and operation.",
+  },
+  education: [
+    {
+      course: {
+        pt: "Análise e Desenvolvimento de Sistemas",
+        en: "Systems Analysis and Development",
+      },
+      institution: "Una Uberlândia",
+      period: "2022",
+      status: { pt: "Concluído em julho de 2022", en: "Completed in July 2022" },
+    },
+  ],
+  languages: [
+    { name: { pt: "Português", en: "Portuguese" }, level: { pt: "Nativo", en: "Native" } },
+    { name: { pt: "Inglês", en: "English" }, level: { pt: "B2 — Intermediário/Avançado", en: "B2 — Upper intermediate" } },
+    { name: { pt: "Espanhol", en: "Spanish" }, level: { pt: "B1 — Intermediário", en: "B1 — Intermediate" } },
+  ],
+  certifications: [
+    {
+      name: "AWS Academy Graduate — AWS Academy Cloud Foundations",
+      issuer: "Amazon Web Services (AWS)",
+      year: "2022",
+      url: "https://www.credly.com/badges/174ab339-5625-46a5-9059-1ca27d0ff7a6",
+    },
+    {
+      name: "Introduction to Cybersecurity",
+      issuer: "Cisco",
+      year: "2022",
+      url: "https://www.credly.com/badges/15c27e6e-bd4e-4104-abb1-870955890fb7",
+    },
+  ],
+};
 
 // --- SEO metadata shared by the Angular app and the build-time prerender ---
 
@@ -1727,5 +1945,27 @@ export function casePageSeo(project: Project, locale: Locale): PageSeo {
     alternatePath: projectHref(otherLocale(locale), project.slug),
     image: `/og/${project.slug}-${locale}.png`,
     imageAlt: `${project.title[locale]} — ${label} · Breno Queiroz`,
+  };
+}
+
+const resumeDescription: LocalizedText = {
+  pt: "Currículo de Breno Queiroz, Software Engineer em Uberlândia: experiência, projetos e competências.",
+  en: "Resume of Breno Queiroz, Software Engineer based in Uberlândia: experience, projects, and skills.",
+};
+
+export function resumePageSeo(locale: Locale): PageSeo {
+  const title =
+    locale === "pt"
+      ? "Currículo — Breno Queiroz"
+      : "Resume — Breno Queiroz";
+
+  return {
+    locale,
+    title,
+    description: resumeDescription[locale],
+    path: resumeHref(locale),
+    alternatePath: resumeHref(otherLocale(locale)),
+    image: "/og.png",
+    imageAlt: title,
   };
 }

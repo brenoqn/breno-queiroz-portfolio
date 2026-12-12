@@ -27,6 +27,10 @@
             {{ t.hero.secondary }}
             <span aria-hidden="true">↗</span>
           </a>
+          <a class="hero-resume-link" [routerLink]="resumePath">
+            {{ t.hero.resume }}
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
 
@@ -183,6 +187,18 @@
               >
                 <div><dt>{{ t.experience.responsibility }}</dt><dd>{{ item.responsibility[locale] }}</dd></div>
                 <div><dt>{{ t.experience.contribution }}</dt><dd>{{ item.contribution[locale] }}</dd></div>
+                @if (item.highlights; as highlights) {
+                  <div class="experience-highlights">
+                    <dt>{{ t.experience.highlights }}</dt>
+                    <dd>
+                      <ul>
+                        @for (highlight of highlights; track highlight.name.pt) {
+                          <li><strong>{{ highlight.name[locale] }}</strong> {{ highlight.summary[locale] }}</li>
+                        }
+                      </ul>
+                    </dd>
+                  </div>
+                }
               </dl>
 
               <div class="experience-footer">
@@ -364,9 +380,16 @@
           <span class="sr-only" aria-live="polite">{{ copied() ? copiedText : "" }}</span>
           <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">{{ t.contact.linkedin }} <span aria-hidden="true">↗</span></a>
           <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">{{ t.contact.github }} <span aria-hidden="true">↗</span></a>
-          @if (resumeUrl; as resume) {
-            <a [href]="resume" target="_blank" rel="noopener noreferrer">{{ t.contact.resume }} <span aria-hidden="true">↓</span></a>
+          @if (whatsappUrl; as whatsappLink) {
+            <a [href]="whatsappLink" target="_blank" rel="noopener noreferrer">{{ t.contact.whatsapp }} <span aria-hidden="true">↗</span></a>
           }
+          <a class="contact-resume-link" [routerLink]="resumePath">
+            <span>
+              {{ t.contact.resume }}
+              <small>{{ t.contact.resumeHint }}</small>
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
       </div>
     </section>
@@ -379,6 +402,7 @@
         <a [href]="'mailto:' + email">Email</a>
         <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a [routerLink]="resumePath">{{ t.nav.resume }}</a>
         <a [routerLink]="locale === 'pt' ? '/en' : '/'">{{ t.nav.language }}</a>
         <a [routerLink]="homePath" fragment="top">{{ t.footer.top }} ↑</a>
       </nav>

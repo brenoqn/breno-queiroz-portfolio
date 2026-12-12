@@ -1,0 +1,193 @@
+<div class="site-shell resume-shell" [attr.lang]="t.htmlLang">
+  <app-site-header [locale]="locale" [alternatePath]="alternatePath" [isResumePage]="true" />
+
+  <main id="conteudo" class="resume-main" tabindex="-1">
+    <div class="section-frame resume-toolbar">
+      <a class="back-link" [routerLink]="homePath">
+        <span aria-hidden="true">←</span>
+        {{ r.back }}
+      </a>
+      <div class="resume-toolbar-actions">
+        <p id="resume-print-hint">{{ r.printHint }}</p>
+        <button
+          class="button button-primary resume-print"
+          type="button"
+          aria-describedby="resume-print-hint"
+          (click)="print()"
+        >
+          {{ r.print }}
+          <span aria-hidden="true">↓</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="section-frame resume-frame">
+    <article class="resume-document" aria-labelledby="resume-name">
+      <header class="resume-head">
+        <div class="resume-identity">
+          <p class="eyebrow">{{ r.eyebrow }}</p>
+          <h1 id="resume-name">{{ profile.name }}</h1>
+          <p class="resume-headline">{{ profile.headline[locale] }}</p>
+          <p class="resume-location">{{ profile.location[locale] }}</p>
+        </div>
+
+        <ul class="resume-contact" [attr.aria-label]="r.contact">
+          <li>
+            <span>Email</span>
+            <a [href]="'mailto:' + contact.email">{{ contact.email }}</a>
+          </li>
+          @if (contact.whatsapp; as whatsapp) {
+            <li>
+              <span>{{ t.contact.whatsapp }}</span>
+              <a [href]="whatsappUrl" target="_blank" rel="noopener noreferrer">{{ whatsapp.display }}</a>
+            </li>
+          }
+          <li>
+            <span>LinkedIn</span>
+            <a [href]="contact.linkedinUrl" target="_blank" rel="noopener noreferrer">{{ linkedinLabel }}</a>
+          </li>
+          <li>
+            <span>GitHub</span>
+            <a [href]="contact.githubUrl" target="_blank" rel="noopener noreferrer">{{ githubLabel }}</a>
+          </li>
+          <li>
+            <span>{{ r.portfolio }}</span>
+            <a [href]="portfolioUrl">{{ portfolioLabel }}</a>
+          </li>
+        </ul>
+      </header>
+
+      <section class="resume-section" aria-labelledby="resume-summary">
+        <h2 id="resume-summary">{{ r.summary }}</h2>
+        <p class="resume-summary">{{ profile.summary[locale] }}</p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="resume-experience">
+        <h2 id="resume-experience">{{ r.experience }}</h2>
+        <div class="resume-entries">
+          @for (item of experience; track item.index) {
+            <article class="resume-entry">
+              <header class="resume-entry-head">
+                <div>
+                  <p class="resume-company">{{ item.company }}</p>
+                  <h3>{{ item.role[locale] }}</h3>
+                  <p class="resume-focus">{{ item.focus[locale] }}</p>
+                </div>
+                <p class="resume-meta">
+                  <time>{{ item.period }}@if (item.current) { — {{ t.experience.present }} }</time>
+                  @if (item.location; as location) {
+                    <span>{{ location[locale] }}</span>
+                  }
+                </p>
+              </header>
+              <p>{{ item.context[locale] }}</p>
+              <ul class="resume-bullets">
+                <li>{{ item.responsibility[locale] }}</li>
+                <li>{{ item.contribution[locale] }}</li>
+                @if (item.outcome; as outcome) {
+                  <li>{{ outcome[locale] }}</li>
+                }
+              </ul>
+              @if (item.highlights; as highlights) {
+                <div class="resume-highlights">
+                  <h4>{{ r.highlights }}</h4>
+                  <ul>
+                    @for (highlight of highlights; track highlight.name.pt) {
+                      <li><strong>{{ highlight.name[locale] }}</strong> — {{ highlight.summary[locale] }}</li>
+                    }
+                  </ul>
+                </div>
+              }
+              <p class="resume-stack"><span>{{ r.stack }}</span>{{ item.technologies.join(" · ") }}</p>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="resume-projects">
+        <h2 id="resume-projects">{{ r.projects }}</h2>
+        <div class="resume-projects">
+          @for (project of projects; track project.slug) {
+            <article class="resume-project">
+              <p class="resume-company">{{ project.category[locale] }}</p>
+              <h3>
+                <a [routerLink]="projectPath(project.slug)">{{ project.title[locale] }}</a>
+              </h3>
+              <p>{{ project.summary[locale] }}</p>
+              <p class="resume-stack"><span>{{ r.stack }}</span>{{ project.technologies.join(" · ") }}</p>
+              <a class="resume-case-link" [routerLink]="projectPath(project.slug)">
+                {{ r.openCase }} <span aria-hidden="true">→</span>
+              </a>
+              <span class="resume-print-url">{{ projectUrl(project.slug) }}</span>
+            </article>
+          }
+        </div>
+      </section>
+
+      <section class="resume-section" aria-labelledby="resume-skills">
+        <h2 id="resume-skills">{{ r.skills }}</h2>
+        <dl class="resume-skills">
+          @for (group of skills; track group.index) {
+            <div>
+              <dt>{{ group.title[locale] }}</dt>
+              <dd>
+                @for (skill of group.items; track skill.pt; let last = $last) {
+                  {{ skill[locale] }}@if (!last) { · }
+                }
+              </dd>
+            </div>
+          }
+        </dl>
+      </section>
+
+      @if (profile.education.length) {
+        <section class="resume-section" aria-labelledby="resume-education">
+          <h2 id="resume-education">{{ r.education }}</h2>
+          <ul class="resume-list">
+            @for (entry of profile.education; track entry.institution + entry.period) {
+              <li>
+                <strong>{{ entry.course[locale] }}</strong>
+                <span>{{ entry.institution }}</span>
+                <span class="resume-list-meta">
+                  @if (entry.status; as status) { {{ status[locale] }} } @else { {{ entry.period }} }
+                </span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (profile.languages.length) {
+        <section class="resume-section" aria-labelledby="resume-languages">
+          <h2 id="resume-languages">{{ r.languages }}</h2>
+          <ul class="resume-list resume-list-inline">
+            @for (language of profile.languages; track language.name.pt) {
+              <li>
+                <strong>{{ language.name[locale] }}</strong>
+                <span>{{ language.level[locale] }}</span>
+              </li>
+            }
+          </ul>
+        </section>
+      }
+
+      @if (profile.certifications.length) {
+        <section class="resume-section" aria-labelledby="resume-certifications">
+          <h2 id="resume-certifications">{{ r.certifications }}</h2>
+          <ul class="resume-list">
+            @for (certification of profile.certifications; track certification.name) {
+              <li>
+                <strong>{{ certification.name }}</strong>
+                <span>{{ certification.issuer }}@if (certification.year) { · {{ certification.year }} }</span>
+                @if (certification.url; as url) {
+                  <a [href]="url" target="_blank" rel="noopener noreferrer">{{ r.credential }} <span aria-hidden="true">↗</span></a>
+                }
+              </li>
+            }
+          </ul>
+        </section>
+      }
+    </article>
+    </div>
+  </main>
+</div>

@@ -12,6 +12,7 @@ import { RouterLink } from "@angular/router";
 import {
   homeHref,
   projectHref,
+  resumeHref,
   v2Copy,
   type Locale,
 } from "../../../../../shared/content";
@@ -43,6 +44,13 @@ import { WordmarkComponent } from "./wordmark.component";
       </nav>
 
       <div class="header-controls">
+        <a
+          class="header-resume-link"
+          [routerLink]="resumePath"
+          [class.is-active]="isResumePage"
+          [attr.aria-current]="isResumePage ? 'page' : null"
+          >{{ t.nav.resume }}</a
+        >
         <a
           class="language-switch"
           [routerLink]="languagePath"
@@ -101,6 +109,14 @@ import { WordmarkComponent } from "./wordmark.component";
               {{ item.label }}
             </a>
           }
+          <a
+            [routerLink]="resumePath"
+            [attr.aria-current]="isResumePage ? 'page' : null"
+            (click)="closeMenu()"
+          >
+            <span>07</span>
+            {{ t.nav.resume }}
+          </a>
         </nav>
       }
     </header>
@@ -110,6 +126,9 @@ import { WordmarkComponent } from "./wordmark.component";
 export class SiteHeaderComponent {
   @Input({ required: true }) locale!: Locale;
   @Input() currentProjectSlug?: string;
+  /** Same page in the other locale, for routes that are not case studies. */
+  @Input() alternatePath?: string;
+  @Input() isResumePage = false;
 
   readonly menuOpen = signal(false);
   readonly activeSection = signal<string | null>(null);
@@ -124,7 +143,12 @@ export class SiteHeaderComponent {
     afterNextRender(() => {
       const view = this.document.defaultView;
 
-      if (this.currentProjectSlug || !view || !("IntersectionObserver" in view)) {
+      if (
+        this.currentProjectSlug ||
+        this.alternatePath ||
+        !view ||
+        !("IntersectionObserver" in view)
+      ) {
         return;
       }
 
@@ -159,7 +183,15 @@ export class SiteHeaderComponent {
     return homeHref(this.locale);
   }
 
+  get resumePath(): string {
+    return resumeHref(this.locale);
+  }
+
   get languagePath(): string {
+    if (this.alternatePath) {
+      return this.alternatePath;
+    }
+
     return this.currentProjectSlug
       ? projectHref(this.alternateLocale, this.currentProjectSlug)
       : homeHref(this.alternateLocale);

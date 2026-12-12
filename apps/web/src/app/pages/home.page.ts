@@ -11,12 +11,15 @@ import { ActivatedRoute, RouterLink } from "@angular/router";
 import {
   capabilityContexts,
   capabilityGroups,
+  contactChannels,
   experience,
   homeHref,
   homePageSeo,
   projectHref,
   projects,
+  resumeHref,
   v2Copy,
+  whatsappHref,
   type Locale,
 } from "../../../../../shared/content";
 import { ProjectVisualComponent } from "../components/project-visual.component";
@@ -56,10 +59,14 @@ export class HomePage {
   readonly openExperience = signal<ReadonlySet<string>>(new Set(["01"]));
   readonly t = v2Copy[this.locale];
   readonly heroWords = this.t.hero.title.split(" ");
-  readonly email = "brenoqn01@gmail.com";
-  readonly linkedinUrl = "https://www.linkedin.com/in/brenoqn/";
-  readonly githubUrl = "https://github.com/brenoqn";
-  readonly resumeUrl: string | null = null;
+  readonly email = contactChannels.email;
+  readonly linkedinUrl = contactChannels.linkedinUrl;
+  readonly githubUrl = contactChannels.githubUrl;
+  readonly whatsapp = contactChannels.whatsapp;
+  readonly whatsappUrl = this.whatsapp
+    ? whatsappHref(this.whatsapp, this.t.contact.whatsappMessage)
+    : null;
+  readonly resumePath = resumeHref(this.locale);
   readonly canCopy = signal(false);
   readonly copied = signal(false);
   readonly copyText = this.locale === "pt" ? "Copiar" : "Copy";
