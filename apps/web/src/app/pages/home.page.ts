@@ -3,6 +3,7 @@ import {
   afterNextRender,
   ChangeDetectionStrategy,
   Component,
+  computed,
   DestroyRef,
   inject,
   signal,
@@ -12,9 +13,11 @@ import {
   capabilityContexts,
   capabilityGroups,
   contactChannels,
+  engineeringNotes,
   experience,
   homeHref,
   homePageSeo,
+  LINKEDIN_ACTIVITY_URL,
   projectHref,
   projects,
   resumeHref,
@@ -67,6 +70,10 @@ export class HomePage {
     ? whatsappHref(this.whatsapp, this.t.contact.whatsappMessage)
     : null;
   readonly resumePath = resumeHref(this.locale);
+  readonly notes = engineeringNotes;
+  readonly linkedinActivityUrl = LINKEDIN_ACTIVITY_URL;
+  readonly activeNote = signal(0);
+  readonly currentNote = computed(() => this.notes[this.activeNote()]);
   readonly canCopy = signal(false);
   readonly copied = signal(false);
   readonly copyText = this.locale === "pt" ? "Copiar" : "Copy";
@@ -108,6 +115,35 @@ export class HomePage {
 
       return next;
     });
+  }
+
+  selectNote(index: number): void {
+    this.activeNote.set(index);
+  }
+
+  /** Roving focus for the notes tablist (WAI-ARIA tabs pattern). */
+  onNoteKeydown(event: KeyboardEvent): void {
+    const last = this.notes.length - 1;
+    const current = this.activeNote();
+    const next: Record<string, number> = {
+      ArrowDown: current === last ? 0 : current + 1,
+      ArrowRight: current === last ? 0 : current + 1,
+      ArrowUp: current === 0 ? last : current - 1,
+      ArrowLeft: current === 0 ? last : current - 1,
+      Home: 0,
+      End: last,
+    };
+
+    if (!(event.key in next)) {
+      return;
+    }
+
+    event.preventDefault();
+    const index = next[event.key];
+    this.activeNote.set(index);
+    this.document
+      .getElementById(`note-tab-${this.notes[index].slug}`)
+      ?.focus();
   }
 
   async copyEmail(): Promise<void> {

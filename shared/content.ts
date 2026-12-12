@@ -1272,6 +1272,89 @@ export const capabilityGroups: CapabilityGroup[] = [
   },
 ];
 
+export interface EngineeringNote {
+  slug: string;
+  topic: LocalizedText;
+  thesis: LocalizedText;
+  points: LocalizedText[];
+}
+
+/** Ideas from the author's own LinkedIn series, shown in the About section. */
+export const engineeringNotes: EngineeringNote[] = [
+  {
+    slug: "legado",
+    topic: { pt: "Modernização de legado", en: "Legacy modernization" },
+    thesis: {
+      pt: "Modernizar legado não é reescrever telas.",
+      en: "Legacy modernization is not just a UI rewrite.",
+    },
+    points: [
+      { pt: "Regras de negócio vêm antes das telas.", en: "Business rules come before screens." },
+      { pt: "Nunca copie o sistema antigo às cegas.", en: "Never copy the old system blindly." },
+      { pt: "Migre em fatias verticais finas.", en: "Migrate in thin vertical slices." },
+      { pt: "Performance e UX melhoram juntas.", en: "Performance and UX should improve together." },
+    ],
+  },
+  {
+    slug: "debugging",
+    topic: { pt: "Debugging", en: "Debugging" },
+    thesis: {
+      pt: "Debugging é uma das habilidades mais subestimadas da engenharia.",
+      en: "Debugging is one of the most underrated skills in software engineering.",
+    },
+    points: [
+      { pt: "Reproduza o problema antes de tocar no código.", en: "Reproduce the issue before touching the code." },
+      { pt: "Logs vencem palpites, sempre.", en: "Logs beat guesses every time." },
+      { pt: "Isole primeiro a camada que falha.", en: "Isolate the failing layer first." },
+      { pt: "Documente a causa raiz, não só a correção.", en: "Document the root cause, not only the fix." },
+    ],
+  },
+  {
+    slug: "arquitetura",
+    topic: { pt: "Clean Architecture", en: "Clean Architecture" },
+    thesis: {
+      pt: "Arquitetura existe para reduzir atrito, não para impressionar.",
+      en: "Architecture should not exist to impress engineers.",
+    },
+    points: [
+      { pt: "Limites claros reduzem o caos.", en: "Clear boundaries reduce chaos." },
+      { pt: "Desacoplar torna refatorações seguras.", en: "Decoupling makes refactors safer." },
+      { pt: "Testabilidade acelera a entrega.", en: "Testability improves delivery speed." },
+      { pt: "Boa estrutura ajuda times a escalar.", en: "Good structure helps teams scale." },
+    ],
+  },
+  {
+    slug: "micro-frontends",
+    topic: { pt: "Micro frontends", en: "Micro frontends" },
+    thesis: {
+      pt: "O que micro frontends realmente melhoram — e o que não resolvem.",
+      en: "What micro frontends actually improve — and what they do not solve.",
+    },
+    points: [
+      { pt: "Aumentam a autonomia dos times.", en: "They increase team autonomy." },
+      { pt: "Permitem releases independentes.", en: "They support independent releases." },
+      { pt: "Padrões compartilhados continuam importando muito.", en: "Shared standards still matter a lot." },
+      { pt: "Complexidade precisa ser intencional.", en: "Complexity must be intentional." },
+    ],
+  },
+  {
+    slug: "ia",
+    topic: { pt: "IA no desenvolvimento", en: "AI in development" },
+    thesis: {
+      pt: "IA acelera a exploração; a responsabilidade pela qualidade continua humana.",
+      en: "AI accelerates exploration; quality ownership stays with the engineer.",
+    },
+    points: [
+      { pt: "Use IA para explorar abordagens mais rápido.", en: "Use AI to explore approaches faster." },
+      { pt: "Rascunhos são úteis; confiança cega é perigosa.", en: "Drafts are useful; blind trust is dangerous." },
+      { pt: "Edge cases ainda pedem revisão humana.", en: "Edge cases still need human review." },
+      { pt: "Decisão e trade-offs continuam sendo do engenheiro.", en: "Decisions and trade-offs remain human." },
+    ],
+  },
+];
+
+export const LINKEDIN_ACTIVITY_URL = "https://www.linkedin.com/in/brenoqn/recent-activity/all/";
+
 export const v2Copy = {
   pt: {
     htmlLang: "pt-BR",
@@ -1361,9 +1444,46 @@ export const v2Copy = {
     },
     about: {
       eyebrow: "Sobre",
-      title: "Como eu trabalho.",
-      body: "Transformo problemas em produtos por meio de um processo que aproxima entendimento, experiência e engenharia — sem separar a decisão do que será construído.",
-      note: "A BQTECH mantém esse processo em movimento: cada produto publicado vira evidência, aprendizado e base para a próxima decisão.",
+      title: "Do design ao deploy.",
+      paragraphs: [
+        "Comecei pelo design de experiência: entrevistas, protótipos e jornadas antes de qualquer linha de código. Essa origem ainda guia como eu decido o que construir.",
+        "Do Figma fui para o front-end em Angular, depois para o full stack em um ERP corporativo com Java e Spring Boot, e hoje trabalho com C#, .NET e React em integrações de processos comerciais.",
+        "A BQTECH é onde junto tudo isso: produtos próprios, publicados e operados por mim — da primeira decisão de produto ao container em produção.",
+      ],
+      now: {
+        label: "Agora",
+        items: [
+          "Desenvolvedor Full Stack no Grupo Maqnelson",
+          "Construindo o MeoOvo na BQTECH",
+          "Evoluindo em system design e inglês técnico",
+        ],
+        footer: "Uberlândia · UTC−3",
+      },
+      facts: [
+        { value: "5+", label: "anos de experiência" },
+        { value: "4", label: "cases publicados" },
+        { value: "ADS", label: "formação · 2022" },
+        { value: "3", label: "idiomas · PT, EN, ES" },
+      ],
+      journeyLabel: "Trajetória",
+      journey: [
+        { when: "Origem", title: "UX & Design", place: "Pesquisa, protótipos, Design Thinking" },
+        { when: "2021", title: "Front-end", place: "Evoluum · Angular" },
+        { when: "2024", title: "Full stack", place: "Maxicon · Java, Spring Boot" },
+        { when: "2026", title: ".NET & integrações", place: "Grupo Maqnelson · C#, React" },
+        { when: "Sempre", title: "Produtos próprios", place: "BQTECH · do código à operação" },
+      ],
+      notes: {
+        eyebrow: "Notas de engenharia",
+        title: "Ideias que eu defendo — e publico.",
+        body: "Uma série sobre engenharia de software que escrevo no LinkedIn. Escolha um tema.",
+        topicsLabel: "Temas",
+        principlesLabel: "Princípios",
+        cta: "Ler a série no LinkedIn",
+      },
+      communityLabel: "Comunidade",
+      community: "DevFest Triângulo 2025 · GDG Uberlândia",
+      principlesLabel: "Como eu trabalho",
       principles: [
         {
           title: "Entender antes de construir",
@@ -1503,9 +1623,46 @@ export const v2Copy = {
     },
     about: {
       eyebrow: "About",
-      title: "How I work.",
-      body: "I turn problems into products through a process that brings understanding, experience, and engineering together — without separating decisions from what gets built.",
-      note: "BQTECH keeps that process in motion: every live product becomes evidence, learning, and a foundation for the next decision.",
+      title: "From design to deploy.",
+      paragraphs: [
+        "I started in experience design: interviews, prototypes, and journeys before any line of code. That origin still shapes how I decide what to build.",
+        "From Figma I moved to Angular front-end work, then to full-stack development on an enterprise ERP with Java and Spring Boot, and today I work with C#, .NET, and React on commercial process integrations.",
+        "BQTECH is where it all comes together: my own products, shipped and operated by me — from the first product decision to the container in production.",
+      ],
+      now: {
+        label: "Now",
+        items: [
+          "Full-Stack Developer at Grupo Maqnelson",
+          "Building MeoOvo at BQTECH",
+          "Growing in system design and technical English",
+        ],
+        footer: "Uberlândia, Brazil · UTC−3",
+      },
+      facts: [
+        { value: "5+", label: "years of experience" },
+        { value: "4", label: "published case studies" },
+        { value: "ADS", label: "degree · 2022" },
+        { value: "3", label: "languages · PT, EN, ES" },
+      ],
+      journeyLabel: "Journey",
+      journey: [
+        { when: "Origin", title: "UX & Design", place: "Research, prototypes, Design Thinking" },
+        { when: "2021", title: "Front-end", place: "Evoluum · Angular" },
+        { when: "2024", title: "Full stack", place: "Maxicon · Java, Spring Boot" },
+        { when: "2026", title: ".NET & integrations", place: "Grupo Maqnelson · C#, React" },
+        { when: "Always", title: "Own products", place: "BQTECH · from code to operations" },
+      ],
+      notes: {
+        eyebrow: "Engineering notes",
+        title: "Ideas I stand for — and publish.",
+        body: "A software engineering series I write on LinkedIn. Pick a topic.",
+        topicsLabel: "Topics",
+        principlesLabel: "Principles",
+        cta: "Read the series on LinkedIn",
+      },
+      communityLabel: "Community",
+      community: "DevFest Triângulo 2025 · GDG Uberlândia",
+      principlesLabel: "How I work",
       principles: [
         {
           title: "Understand before building",
