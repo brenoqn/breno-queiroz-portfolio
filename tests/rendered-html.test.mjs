@@ -287,7 +287,8 @@ test("cycles through every next case with locale-safe data-driven routes", async
   const sequence = [
     ["galinheiro", "garage"],
     ["garage", "memoriar"],
-    ["memoriar", "galinheiro"],
+    ["memoriar", "meoovo"],
+    ["meoovo", "galinheiro"],
   ];
 
   for (const [current, next] of sequence) {
@@ -453,11 +454,12 @@ test("keeps the résumé locale-safe and printable from shared content", async (
 test("prerenders route documents with route-specific social metadata", async () => {
   const read = (path) =>
     readFile(new URL(`../public/angular/${path}`, import.meta.url), "utf8");
-  const [root, en, garage, memoriarEn, resumePt, resumeEn] = await Promise.all([
+  const [root, en, garage, memoriarEn, meoovo, resumePt, resumeEn] = await Promise.all([
     read("index.html"),
     read("en/index.html"),
     read("projetos/garage/index.html"),
     read("en/projects/memoriar/index.html"),
+    read("projetos/meoovo/index.html"),
     read("curriculo/index.html"),
     read("en/resume/index.html"),
   ]);
@@ -471,6 +473,8 @@ test("prerenders route documents with route-specific social metadata", async () 
   assert.match(memoriarEn, /<html lang="en"/);
   assert.match(memoriarEn, /property="og:locale" content="en_US"/);
   assert.match(memoriarEn, /og\/memoriar-en\.png/);
+  assert.match(meoovo, /<title>MeoOvo — Breno Queiroz<\/title>/);
+  assert.match(meoovo, /og\/meoovo-pt\.png/);
 
   assert.match(resumePt, /<title>Currículo — Breno Queiroz<\/title>/);
   assert.match(resumePt, /<link rel="canonical" href="https:\/\/bqtech\.com\.br\/curriculo">/);

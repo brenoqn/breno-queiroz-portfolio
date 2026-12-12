@@ -74,7 +74,7 @@
                   <p class="resume-focus">{{ item.focus[locale] }}</p>
                 </div>
                 <p class="resume-meta">
-                  <time>{{ item.period[locale] }}</time>
+                  <time>{{ item.period }}@if (item.current) { — {{ t.experience.present }} }</time>
                   @if (item.location; as location) {
                     <span>{{ location[locale] }}</span>
                   }
@@ -84,7 +84,9 @@
               <ul class="resume-bullets">
                 <li>{{ item.responsibility[locale] }}</li>
                 <li>{{ item.contribution[locale] }}</li>
-                <li>{{ item.outcome[locale] }}</li>
+                @if (item.outcome; as outcome) {
+                  <li>{{ outcome[locale] }}</li>
+                }
               </ul>
               @if (item.highlights; as highlights) {
                 <div class="resume-highlights">
