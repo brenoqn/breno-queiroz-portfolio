@@ -13,6 +13,18 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/"/>
   </url>
   <url>
+    <loc>https://bqtech.com.br/curriculo</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bqtech.com.br/curriculo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/resume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/curriculo"/>
+  </url>
+  <url>
+    <loc>https://bqtech.com.br/en/resume</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bqtech.com.br/curriculo"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/resume"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/curriculo"/>
+  </url>
+  <url>
     <loc>https://bqtech.com.br/projetos/galinheiro</loc>
     <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bqtech.com.br/projetos/galinheiro"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/projects/galinheiro"/>

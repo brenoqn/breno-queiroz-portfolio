@@ -13,6 +13,7 @@ import {
   casePageSeo,
   homePageSeo,
   projects,
+  resumePageSeo,
 } from "../shared/content.ts";
 
 const outputDir = resolve(process.argv[2] ?? "angular-dist/browser");
@@ -87,6 +88,8 @@ function render(page) {
 
 const pages = [
   homePageSeo("en"),
+  resumePageSeo("pt"),
+  resumePageSeo("en"),
   ...projects.flatMap((project) => [
     casePageSeo(project, "pt"),
     casePageSeo(project, "en"),
