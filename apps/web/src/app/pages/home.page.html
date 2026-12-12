@@ -329,23 +329,134 @@
       id="sobre"
       aria-labelledby="about-title"
     >
-      <p class="about-monogram" aria-hidden="true" appReveal>BQ</p>
-      <div class="about-content-v2" appReveal>
-        <p class="eyebrow" appDecode>06 / {{ t.about.eyebrow }}</p>
-        <h2 id="about-title">{{ t.about.title }}</h2>
-        <p class="about-lead-v2">{{ t.about.body }}</p>
-        <p class="about-note-v2">{{ t.about.note }}</p>
-        <ol class="about-principles">
-          @for (principle of t.about.principles; track principle.title; let index = $index) {
-            <li>
-              <span>0{{ index + 1 }}</span>
+      <div class="about-intro">
+        <aside class="about-aside" appReveal>
+          <div class="about-now" [attr.aria-label]="t.about.now.label">
+            <p class="about-now-label"><span aria-hidden="true"></span>{{ t.about.now.label }}</p>
+            <ul>
+              @for (item of t.about.now.items; track item) {
+                <li>{{ item }}</li>
+              }
+            </ul>
+            <p class="about-now-footer">{{ t.about.now.footer }}</p>
+          </div>
+
+          <dl class="about-facts">
+            @for (fact of t.about.facts; track fact.label) {
               <div>
-                <strong>{{ principle.title }}</strong>
-                <p>{{ principle.body }}</p>
+                <dt>{{ fact.label }}</dt>
+                <dd>{{ fact.value }}</dd>
               </div>
-            </li>
+            }
+          </dl>
+        </aside>
+
+        <div class="about-content-v2" appReveal>
+          <p class="eyebrow" appDecode>06 / {{ t.about.eyebrow }}</p>
+          <h2 id="about-title">{{ t.about.title }}</h2>
+          <div class="about-story">
+            @for (paragraph of t.about.paragraphs; track $index; let first = $first) {
+              <p [class.about-lead-v2]="first">{{ paragraph }}</p>
+            }
+          </div>
+
+          <div class="about-journey">
+            <p class="about-label">{{ t.about.journeyLabel }}</p>
+            <ol>
+              @for (step of t.about.journey; track step.title; let last = $last) {
+                <li [class.is-current]="last">
+                  <span>{{ step.when }}</span>
+                  <strong>{{ step.title }}</strong>
+                  <small>{{ step.place }}</small>
+                </li>
+              }
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="about-notes" appReveal>
+        <div class="about-notes-heading">
+          <p class="eyebrow">{{ t.about.notes.eyebrow }}</p>
+          <h3>{{ t.about.notes.title }}</h3>
+          <p>{{ t.about.notes.body }}</p>
+        </div>
+
+        <div class="notes-console">
+          <div
+            class="notes-tabs"
+            role="tablist"
+            aria-orientation="vertical"
+            [attr.aria-label]="t.about.notes.topicsLabel"
+            (keydown)="onNoteKeydown($event)"
+          >
+            @for (note of notes; track note.slug; let index = $index) {
+              <button
+                type="button"
+                role="tab"
+                class="notes-tab"
+                [id]="'note-tab-' + note.slug"
+                [attr.aria-selected]="activeNote() === index"
+                [attr.aria-controls]="'note-panel'"
+                [attr.tabindex]="activeNote() === index ? 0 : -1"
+                (click)="selectNote(index)"
+              >
+                <span>0{{ index + 1 }}</span>
+                {{ note.topic[locale] }}
+              </button>
+            }
+          </div>
+
+          @if (currentNote(); as note) {
+            <article
+              class="notes-panel"
+              id="note-panel"
+              role="tabpanel"
+              tabindex="0"
+              [attr.aria-labelledby]="'note-tab-' + note.slug"
+            >
+              <header class="notes-panel-bar" aria-hidden="true">
+                <i></i><i></i><i></i>
+                <span>notes/{{ note.slug }}.md</span>
+              </header>
+              @for (current of [note]; track current.slug) {
+                <div class="notes-panel-body">
+                  <p class="notes-thesis">{{ current.thesis[locale] }}</p>
+                  <p class="about-label">{{ t.about.notes.principlesLabel }}</p>
+                  <ol class="notes-points">
+                    @for (point of current.points; track point.pt; let index = $index) {
+                      <li [style.--point-index]="index"><span>0{{ index + 1 }}</span>{{ point[locale] }}</li>
+                    }
+                  </ol>
+                </div>
+              }
+              <a class="notes-cta" [href]="linkedinActivityUrl" target="_blank" rel="noopener noreferrer">
+                {{ t.about.notes.cta }} <span aria-hidden="true">↗</span>
+              </a>
+            </article>
           }
-        </ol>
+        </div>
+      </div>
+
+      <div class="about-footer" appReveal>
+        <div class="about-principles-block">
+          <p class="about-label">{{ t.about.principlesLabel }}</p>
+          <ol class="about-principles">
+            @for (principle of t.about.principles; track principle.title; let index = $index) {
+              <li>
+                <span>0{{ index + 1 }}</span>
+                <div>
+                  <strong>{{ principle.title }}</strong>
+                  <p>{{ principle.body }}</p>
+                </div>
+              </li>
+            }
+          </ol>
+        </div>
+        <p class="about-community">
+          <span>{{ t.about.communityLabel }}</span>
+          {{ t.about.community }}
+        </p>
       </div>
     </section>
 

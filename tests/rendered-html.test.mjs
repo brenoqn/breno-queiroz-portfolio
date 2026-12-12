@@ -451,6 +451,24 @@ test("keeps the résumé locale-safe and printable from shared content", async (
   assert.match(css, /size: A4/);
 });
 
+test("tells the about story with accessible engineering notes", async () => {
+  const [content, home, homePage] = await Promise.all([
+    readFile(new URL("../shared/content.ts", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/src/app/pages/home.page.html", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/src/app/pages/home.page.ts", import.meta.url), "utf8"),
+  ]);
+
+  assert.match(content, /export const engineeringNotes/);
+  assert.equal(content.match(/^    slug: "[a-z-]+",\n    topic:/gm)?.length, 5);
+  assert.match(content, /title: "Do design ao deploy\."/);
+  assert.match(content, /title: "From design to deploy\."/);
+  assert.match(home, /role="tablist"/);
+  assert.match(home, /role="tabpanel"/);
+  assert.match(home, /\[attr\.aria-selected\]="activeNote\(\) === index"/);
+  assert.match(homePage, /onNoteKeydown/);
+  assert.doesNotMatch(home, /about-monogram/);
+});
+
 test("prerenders route documents with route-specific social metadata", async () => {
   const read = (path) =>
     readFile(new URL(`../public/angular/${path}`, import.meta.url), "utf8");
