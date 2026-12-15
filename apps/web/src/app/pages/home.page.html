@@ -153,7 +153,7 @@
 
             <article class="experience-body">
               <header>
-                <p>{{ item.company }}</p>
+                <p>{{ item.company }}@if (item.employer) { · via {{ item.employer }} }</p>
                 <h3>{{ item.role[locale] }}</h3>
               </header>
 
@@ -466,6 +466,7 @@
           <p class="eyebrow" appDecode>07 / {{ t.contact.eyebrow }}</p>
           <h2 id="contact-title">{{ t.contact.title }}</h2>
           <p>{{ t.contact.body }}</p>
+          <p class="availability-badge"><span aria-hidden="true"></span>{{ t.contact.availability }}</p>
         </div>
         <div class="contact-links-v2">
           <div class="contact-email-row">

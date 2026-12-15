@@ -29,6 +29,7 @@
           <h1 id="resume-name">{{ profile.name }}</h1>
           <p class="resume-headline">{{ profile.headline[locale] }}</p>
           <p class="resume-location">{{ profile.location[locale] }}</p>
+          <p class="availability-badge"><span aria-hidden="true"></span>{{ t.contact.availability }}</p>
         </div>
 
         <ul class="resume-contact" [attr.aria-label]="r.contact">
@@ -69,7 +70,7 @@
             <article class="resume-entry">
               <header class="resume-entry-head">
                 <div>
-                  <p class="resume-company">{{ item.company }}</p>
+                  <p class="resume-company">{{ item.company }}@if (item.employer) { · {{ r.via }} {{ item.employer }} }</p>
                   <h3>{{ item.role[locale] }}</h3>
                   <p class="resume-focus">{{ item.focus[locale] }}</p>
                 </div>

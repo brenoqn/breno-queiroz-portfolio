@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img">
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6dff4b" stroke-opacity="0.05"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6dff4b"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a09a"/></marker>
+<radialGradient id="glow" cx="0.8" cy="0.15" r="0.6"><stop offset="0" stop-color="#6dff4b" stop-opacity="0.10"/><stop offset="1" stop-color="#6dff4b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="750" fill="#050806"/><rect width="1200" height="750" fill="url(#g)"/><rect width="1200" height="750" fill="url(#glow)"/>
+<rect x="0" y="0" width="1200" height="3" fill="#6dff4b"/>
+<text x="56" y="70" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="15" letter-spacing="3" fill="#6dff4b">GALINHEIRO · ARQUITETURA DO MVP</text>
+<text x="56" y="100" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#94a09a">Validado em simulação — o ambiente físico ainda não foi construído</text>
+<rect x="56" y="170" width="190" height="170" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="76" y="204" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">AMBIENTE</text>
+<text x="76" y="236" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f7f2">Wokwi</text>
+<text x="76" y="266" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Simulação do MVP</text>
+<text x="76" y="290" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">no navegador</text>
+<rect x="280" y="170" width="190" height="170" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="300" y="204" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">CONTROLADOR</text>
+<text x="300" y="236" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f7f2">ESP32</text>
+<text x="300" y="266" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Simulado no Wokwi</text>
+<text x="300" y="290" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Publica estados</text>
+<rect x="504" y="170" width="190" height="170" fill="#0c120e" stroke="#6dff4b" stroke-width="1.5"/>
+<rect x="504" y="170" width="190" height="3" fill="#6dff4b"/>
+<text x="524" y="204" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">PROTOCOLO</text>
+<text x="524" y="236" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f7f2">MQTT</text>
+<text x="524" y="266" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Transporta estados</text>
+<text x="524" y="290" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">entre as partes</text>
+<rect x="728" y="170" width="190" height="170" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="748" y="204" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">CENTRAL</text>
+<text x="748" y="236" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f7f2">Home Assistant</text>
+<text x="748" y="266" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Concentra a lógica</text>
+<text x="748" y="290" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">do galinheiro</text>
+<rect x="952" y="170" width="190" height="170" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="972" y="204" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">LÓGICA</text>
+<text x="972" y="236" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="21" font-weight="700" fill="#f3f7f2">Automações</text>
+<text x="972" y="266" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">Primeiros fluxos</text>
+<text x="972" y="290" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="15" fill="#94a09a">validados</text>
+<path d="M246 255L276 255" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M470 255L500 255" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M694 255L724 255" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M918 255L948 255" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M56 352V362H470V352" stroke="#94a09a" stroke-width="1.4" fill="none" stroke-dasharray="5 5"/>
+<path d="M263.0 470 L263.0 368" stroke="#94a09a" stroke-width="1.6" stroke-dasharray="7 6" fill="none" marker-end="url(#am)"/>
+<text x="275.0" y="421.0" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" fill="#94a09a">substitui</text>
+<rect x="56" y="470" width="438" height="150" fill="#050806" stroke="#94a09a" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="76" y="504" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#94a09a">FASE FÍSICA · PLANEJADA</text>
+<text x="76" y="536" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#94a09a">Galinheiro real</text>
+<text x="76" y="566" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Sensores e atuadores físicos instalados</text>
+<text x="76" y="590" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">substituem a simulação</text>
+<line x1="56" y1="704" x2="96" y2="704" stroke="#6dff4b" stroke-width="2"/>
+<text x="108" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">validado hoje</text>
+<line x1="257.2" y1="704" x2="297.2" y2="704" stroke="#94a09a" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="309.2" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">planejado</text>
+<text x="1144" y="709" text-anchor="end" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" letter-spacing="2" fill="#304436">BQTECH</text>
+</svg>
