@@ -1171,7 +1171,7 @@ export const experience: ExperienceEntry[] = [
     company: "EVOLUUM",
     employer: "Angular Money Group",
     period: "2021 — 2024",
-    role: { pt: "Desenvolvedor Front-end", en: "Front-End Developer" },
+    role: { pt: "Software Engineer (Angular)", en: "Software Engineer (Angular)" },
     focus: {
       pt: "Da experiência ao produto em produção",
       en: "From experience design to a live product",
