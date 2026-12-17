@@ -16,8 +16,15 @@ export interface ProjectFlowStep {
 }
 
 export interface ProjectVisual {
-  src: string;
+  /** One file for both locales, or one per locale (e.g. diagrams with text). */
+  src: string | LocalizedText;
   alt: LocalizedText;
+  /** Diagrams are shown whole (contain); screenshots fill the frame (cover). */
+  kind?: "screenshot" | "diagram";
+}
+
+export function visualSrc(visual: ProjectVisual, locale: Locale): string {
+  return typeof visual.src === "string" ? visual.src : visual.src[locale];
 }
 
 export interface Project {
@@ -61,6 +68,8 @@ export interface ExperienceHighlight {
 export interface ExperienceEntry {
   index: string;
   company: string;
+  /** Consultancy that employed the role, when it differs from the company. */
+  employer?: string;
   /** Start year, or "start — end" for past roles. */
   period: string;
   /** Current role: the period is shown as "<period> — Atual/Present". */
@@ -150,6 +159,17 @@ export const projects: Project[] = [
       en: "The physical chicken coop has not been built yet. Today, the project is an IoT lab connecting Wokwi, MQTT, and Home Assistant to experiment with the first automation flows.",
     },
     technologies: ["ESP32", "MQTT", "Home Assistant"],
+    visual: {
+      src: {
+        pt: "/diagrams/galinheiro-architecture-pt.svg",
+        en: "/diagrams/galinheiro-architecture-en.svg",
+      },
+      kind: "diagram",
+      alt: {
+        pt: "Diagrama da arquitetura do MVP: Wokwi, ESP32 simulado, MQTT, Home Assistant e automações; a fase física com sensores reais aparece como planejada.",
+        en: "MVP architecture diagram: Wokwi, simulated ESP32, MQTT, Home Assistant, and automations; the physical phase with real sensors is shown as planned.",
+      },
+    },
     appUrl: "https://galinheiro.bqtech.com.br",
     appAccess: "protected",
     context: {
@@ -845,6 +865,17 @@ export const projects: Project[] = [
       en: "Today there is an API with a status endpoint and basic security, the first migration, the base PWA, CI, and images published to GHCR. Staged deployment is prepared, but the staging environment is not live yet.",
     },
     technologies: ["Java 25", "Spring Boot 4", "PostgreSQL 18", "Flyway", "Angular 22", "Ionic 9"],
+    visual: {
+      src: {
+        pt: "/diagrams/meoovo-architecture-pt.svg",
+        en: "/diagrams/meoovo-architecture-en.svg",
+      },
+      kind: "diagram",
+      alt: {
+        pt: "Diagrama da arquitetura: PWA Angular/Ionic consumindo a API Spring Boot em /api/v1 com PostgreSQL e Flyway; entrega via GitHub Actions e GHCR, com módulos de domínio e deploy no servidor ainda planejados.",
+        en: "Architecture diagram: Angular/Ionic PWA consuming the Spring Boot API under /api/v1 with PostgreSQL and Flyway; delivery through GitHub Actions and GHCR, with domain modules and server deployment still planned.",
+      },
+    },
     context: {
       pt: "Desenvolvida para o aviário SantoNinho dentro do ecossistema BQTECH, a plataforma amplia um fluxo produtivo existente para que produção, venda, cobrança e entrega passem a funcionar como um único processo.",
       en: "Built for the SantoNinho farm within the BQTECH ecosystem, the platform extends an existing production flow so that production, sales, billing, and delivery work as a single process.",
@@ -1108,7 +1139,10 @@ export const experience: ExperienceEntry[] = [
     company: "MAXICON SISTEMAS",
     period: "2024 — 2026",
     location: { pt: "Remoto", en: "Remote" },
-    role: { pt: "Desenvolvedor Full Stack", en: "Full-Stack Developer" },
+    role: {
+      pt: "Software Engineer (Angular / Java)",
+      en: "Software Engineer (Angular / Java)",
+    },
     focus: {
       pt: "Modernização do ERP Maxys",
       en: "Maxys ERP modernization",
@@ -1135,6 +1169,7 @@ export const experience: ExperienceEntry[] = [
   {
     index: "03",
     company: "EVOLUUM",
+    employer: "Angular Money Group",
     period: "2021 — 2024",
     role: { pt: "Desenvolvedor Front-end", en: "Front-End Developer" },
     focus: {
@@ -1506,6 +1541,7 @@ export const v2Copy = {
       email: "Enviar e-mail",
       linkedin: "LinkedIn",
       github: "GitHub",
+      availability: "Aberto a conversas sobre oportunidades remotas",
       resume: "Ver currículo",
       resumeHint: "Versão web, pronta para PDF",
       whatsapp: "WhatsApp",
@@ -1527,6 +1563,7 @@ export const v2Copy = {
       certifications: "Certificações",
       stack: "Stack",
       openCase: "Ver case",
+      via: "via",
       credential: "Ver credencial",
       portfolio: "Portfólio",
     },
@@ -1685,6 +1722,7 @@ export const v2Copy = {
       email: "Send an email",
       linkedin: "LinkedIn",
       github: "GitHub",
+      availability: "Open to conversations about remote opportunities",
       resume: "View resume",
       resumeHint: "Web version, ready for PDF",
       whatsapp: "WhatsApp",
@@ -1706,6 +1744,7 @@ export const v2Copy = {
       certifications: "Certifications",
       stack: "Stack",
       openCase: "Open case",
+      via: "via",
       credential: "View credential",
       portfolio: "Portfolio",
     },

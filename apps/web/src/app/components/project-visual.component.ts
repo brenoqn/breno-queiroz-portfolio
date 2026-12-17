@@ -3,7 +3,12 @@ import {
   Component,
   Input,
 } from "@angular/core";
-import type { Locale, Project } from "../../../../../shared/content";
+import {
+  visualSrc,
+  type Locale,
+  type Project,
+  type ProjectVisual,
+} from "../../../../../shared/content";
 
 @Component({
   selector: "app-project-visual",
@@ -11,7 +16,8 @@ import type { Locale, Project } from "../../../../../shared/content";
     <div class="project-visual-v2" [class.project-visual-technical]="!project.visual">
       @if (project.visual; as visual) {
         <img
-          [src]="visual.src"
+          [src]="src(visual)"
+          [class.is-diagram]="visual.kind === 'diagram'"
           [alt]="visual.alt[locale]"
           width="1200"
           height="750"
@@ -41,4 +47,8 @@ import type { Locale, Project } from "../../../../../shared/content";
 export class ProjectVisualComponent {
   @Input({ required: true }) project!: Project;
   @Input({ required: true }) locale!: Locale;
+
+  src(visual: ProjectVisual): string {
+    return visualSrc(visual, this.locale);
+  }
 }

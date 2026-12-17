@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img">
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6dff4b" stroke-opacity="0.05"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6dff4b"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a09a"/></marker>
+<radialGradient id="glow" cx="0.8" cy="0.15" r="0.6"><stop offset="0" stop-color="#6dff4b" stop-opacity="0.10"/><stop offset="1" stop-color="#6dff4b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="750" fill="#050806"/><rect width="1200" height="750" fill="url(#g)"/><rect width="1200" height="750" fill="url(#glow)"/>
+<rect x="0" y="0" width="1200" height="3" fill="#6dff4b"/>
+<text x="56" y="70" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="15" letter-spacing="3" fill="#6dff4b">MEOOVO · ARQUITETURA</text>
+<text x="56" y="100" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#94a09a">Fundação técnica pronta — módulos de negócio em construção</text>
+<text x="56" y="150" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="3" fill="#304436">EXECUÇÃO</text>
+<rect x="56" y="166" width="300" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="76" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">PWA</text>
+<text x="76" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Cliente</text>
+<text x="76" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Angular 22 · Ionic 9</text>
+<text x="76" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Repositório próprio</text>
+<rect x="440" y="166" width="360" height="150" fill="#0c120e" stroke="#6dff4b" stroke-width="1.5"/>
+<rect x="440" y="166" width="360" height="3" fill="#6dff4b"/>
+<text x="460" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">API</text>
+<text x="460" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Spring Boot 4</text>
+<text x="460" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Java 25 · monólito modular</text>
+<text x="460" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Status + segurança básica</text>
+<rect x="884" y="166" width="260" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="904" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">DADOS</text>
+<text x="904" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">PostgreSQL 18</text>
+<text x="904" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Migrations Flyway</text>
+<text x="904" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Testcontainers nos testes</text>
+<path d="M356 241L436 241" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="396.0" y="231" text-anchor="middle" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" fill="#94a09a">/api/v1</text>
+<path d="M800 241L880 241" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="840.0" y="231" text-anchor="middle" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" fill="#94a09a">JDBC</text>
+<text x="440" y="350" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" letter-spacing="2" fill="#94a09a">MÓDULOS DE DOMÍNIO · PLANEJADOS</text>
+<rect x="440" y="362" width="100" height="30" rx="15" fill="none" stroke="#94a09a" stroke-dasharray="4 4"/>
+<text x="453" y="382" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#94a09a">Produção</text>
+<rect x="549.6" y="362" width="90" height="30" rx="15" fill="none" stroke="#94a09a" stroke-dasharray="4 4"/>
+<text x="562.6" y="382" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#94a09a">Estoque</text>
+<rect x="650.0" y="362" width="118" height="30" rx="15" fill="none" stroke="#94a09a" stroke-dasharray="4 4"/>
+<text x="663.0" y="382" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#94a09a">Assinatura</text>
+<rect x="778.0" y="362" width="100" height="30" rx="15" fill="none" stroke="#94a09a" stroke-dasharray="4 4"/>
+<text x="791.0" y="382" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#94a09a">Cobrança</text>
+<rect x="887.6" y="362" width="90" height="30" rx="15" fill="none" stroke="#94a09a" stroke-dasharray="4 4"/>
+<text x="900.6" y="382" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="14" fill="#94a09a">Entrega</text>
+<line x1="56" y1="430" x2="1144" y2="430" stroke="#1c2a21"/>
+<text x="56" y="466" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="3" fill="#304436">ENTREGA</text>
+<rect x="56" y="482" width="239" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="76" y="516" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">GITHUB</text>
+<text x="76" y="548" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Código</text>
+<text x="76" y="578" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">2 repositórios privados</text>
+<rect x="339" y="482" width="239" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="359" y="516" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">CI</text>
+<text x="359" y="548" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">GitHub Actions</text>
+<text x="359" y="578" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Lint, testes e build</text>
+<text x="359" y="602" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">de cada imagem</text>
+<rect x="622" y="482" width="239" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="642" y="516" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">REGISTRY</text>
+<text x="642" y="548" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">GHCR</text>
+<text x="642" y="578" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">meoovo-api</text>
+<text x="642" y="602" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">meoovo-web</text>
+<rect x="905" y="482" width="239" height="150" fill="#050806" stroke="#94a09a" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="925" y="516" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#94a09a">DEPLOY</text>
+<text x="925" y="548" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#94a09a">Servidor BQTECH</text>
+<text x="925" y="578" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Deploy por timer</text>
+<text x="925" y="602" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">+ health check (preparado)</text>
+<path d="M295 557L335 557" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M578 557L618 557" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<path d="M861 557L901 557" stroke="#94a09a" stroke-width="1.6" fill="none" stroke-dasharray="7 6" marker-end="url(#am)"/>
+<line x1="56" y1="704" x2="96" y2="704" stroke="#6dff4b" stroke-width="2"/>
+<text x="108" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">existe hoje</text>
+<line x1="240.4" y1="704" x2="280.4" y2="704" stroke="#94a09a" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="292.4" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">planejado</text>
+<text x="1144" y="709" text-anchor="end" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" letter-spacing="2" fill="#304436">BQTECH</text>
+</svg>

@@ -469,6 +469,26 @@ test("tells the about story with accessible engineering notes", async () => {
   assert.doesNotMatch(home, /about-monogram/);
 });
 
+test("aligns public positioning and shows case diagrams per locale", async () => {
+  const [content, home, publicDiagrams] = await Promise.all([
+    readFile(new URL("../shared/content.ts", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/src/app/pages/home.page.html", import.meta.url), "utf8"),
+    readdir(new URL("../apps/web/public/diagrams/", import.meta.url)),
+  ]);
+
+  assert.match(content, /availability: "Aberto a conversas sobre oportunidades remotas"/);
+  assert.match(content, /employer: "Angular Money Group"/);
+  assert.match(content, /pt: "Software Engineer \(Angular \/ Java\)"/);
+  assert.match(home, /t\.contact\.availability/);
+  for (const slug of ["galinheiro", "meoovo"]) {
+    for (const locale of ["pt", "en"]) {
+      const file = `${slug}-architecture-${locale}.svg`;
+      assert.ok(publicDiagrams.includes(file), `missing ${file}`);
+      assert.match(content, new RegExp(`/diagrams/${file}`));
+    }
+  }
+});
+
 test("prerenders route documents with route-specific social metadata", async () => {
   const read = (path) =>
     readFile(new URL(`../public/angular/${path}`, import.meta.url), "utf8");

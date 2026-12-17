@@ -190,7 +190,8 @@
       @if (project.visual; as visual) {
         <figure class="case-evidence-visual">
           <img
-            [src]="visual.src"
+            [src]="visualSrc(visual)"
+            [class.is-diagram]="visual.kind === 'diagram'"
             [alt]="visual.alt[locale]"
             loading="lazy"
             decoding="async"

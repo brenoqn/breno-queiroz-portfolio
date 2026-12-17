@@ -15,8 +15,10 @@ import {
   homeHref,
   projectHref,
   projects,
+  visualSrc,
   type Locale,
   type Project,
+  type ProjectVisual,
 } from "../../../../../shared/content";
 import { SiteHeaderComponent } from "../components/site-header.component";
 import { DecodeTextDirective } from "../directives/decode-text.directive";
@@ -64,6 +66,10 @@ export class CaseStudyPage {
       this.seo.update(casePageSeo(resolvedProject, this.locale));
       this.changeDetector.markForCheck();
     });
+  }
+
+  visualSrc(visual: ProjectVisual): string {
+    return visualSrc(visual, this.locale);
   }
 
   get backPath(): string {
