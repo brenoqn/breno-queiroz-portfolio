@@ -207,6 +207,11 @@
                     <li>{{ technology }}</li>
                   }
                 </ul>
+                @if (item.caseSlug; as caseSlug) {
+                  <a class="experience-case-link" [routerLink]="projectPath(caseSlug)">
+                    {{ t.experience.openCase }} <span aria-hidden="true">↗</span>
+                  </a>
+                }
                 <button
                   class="experience-toggle"
                   type="button"

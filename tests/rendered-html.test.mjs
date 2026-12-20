@@ -288,7 +288,8 @@ test("cycles through every next case with locale-safe data-driven routes", async
     ["galinheiro", "garage"],
     ["garage", "memoriar"],
     ["memoriar", "meoovo"],
-    ["meoovo", "galinheiro"],
+    ["meoovo", "maxys"],
+    ["maxys", "galinheiro"],
   ];
 
   for (const [current, next] of sequence) {
@@ -480,12 +481,16 @@ test("aligns public positioning and shows case diagrams per locale", async () =>
   assert.match(content, /employer: "Angular Money Group"/);
   assert.match(content, /pt: "Software Engineer \(Angular \/ Java\)"/);
   assert.match(home, /t\.contact\.availability/);
-  for (const slug of ["galinheiro", "meoovo"]) {
-    for (const locale of ["pt", "en"]) {
-      const file = `${slug}-architecture-${locale}.svg`;
-      assert.ok(publicDiagrams.includes(file), `missing ${file}`);
-      assert.match(content, new RegExp(`/diagrams/${file}`));
-    }
+  const diagrams = [
+    ...["galinheiro", "meoovo"].flatMap((slug) =>
+      ["pt", "en"].map((locale) => `${slug}-architecture-${locale}.svg`),
+    ),
+    "maxys-modernization-pt.svg",
+    "maxys-modernization-en.svg",
+  ];
+  for (const file of diagrams) {
+    assert.ok(publicDiagrams.includes(file), `missing ${file}`);
+    assert.match(content, new RegExp(`/diagrams/${file}`));
   }
 });
 
@@ -524,4 +529,27 @@ test("prerenders route documents with route-specific social metadata", async () 
     assert.match(html, /<app-root/);
     assert.match(html, /application\/ld\+json/);
   }
+});
+
+test("tells the Maxys modernization as a professional case linked from experience", async () => {
+  const { projects, experience, getProject } = await import("../shared/content.ts");
+  const [home, resumePage, casePt, caseEn, sitemap] = await Promise.all([
+    readFile(new URL("../apps/web/src/app/pages/home.page.html", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/src/app/pages/resume.page.ts", import.meta.url), "utf8"),
+    readFile(new URL("../public/angular/projetos/maxys/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../public/angular/en/projects/maxys/index.html", import.meta.url), "utf8"),
+    readFile(new URL("../apps/web/public/sitemap.xml", import.meta.url), "utf8"),
+  ]);
+
+  const maxys = getProject("maxys");
+  assert.ok(maxys);
+  assert.equal(maxys.origin, "professional");
+  assert.equal(maxys.appUrl, undefined);
+  assert.equal(projects.filter((project) => project.origin === "professional").length, 1);
+  assert.equal(experience.find((entry) => entry.company === "MAXICON SISTEMAS")?.caseSlug, "maxys");
+  assert.match(home, /item\.caseSlug/);
+  assert.match(resumePage, /project\.origin !== "professional"/);
+  assert.match(casePt, /Modernização do ERP Maxys/);
+  assert.match(caseEn, /Maxys ERP modernization/);
+  assert.match(sitemap, /https:\/\/bqtech\.com\.br\/en\/projects\/maxys/);
 });
