@@ -135,7 +135,8 @@ test("ships the mapped green motion system with reduced-motion support", async (
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
   assert.match(styles, /\.motion-reveal\.is-visible/);
   assert.match(ambientMotion, /pointermove/);
-  assert.match(ambientMotion, /prefers-reduced-motion: reduce/);
+  // System setting or the in-site toggle, through the shared helper.
+  assert.match(ambientMotion, /prefersReducedMotion\(view\)/);
   assert.match(styles, /\.hero-portrait/);
   assert.match(styles, /\.mobile-navigation/);
 });
@@ -264,7 +265,7 @@ test("keeps navigation, language switching, and public contact locale-safe", asy
   assert.match(header, /projectHref\(this\.alternateLocale, this\.currentProjectSlug\)/);
   assert.match(header, /localeService\.setLocale\(this\.alternateLocale\)/);
   assert.match(header, /mobile-navigation/);
-  assert.equal(routes.match(/canActivate: \[localePreferenceGuard\]/g)?.length, 6);
+  assert.equal(routes.match(/canActivate: \[localePreferenceGuard\]/g)?.length, 8);
   assert.match(routes, /path: "curriculo"/);
   assert.match(routes, /path: "en\/resume"/);
   assert.match(header, /resumeHref\(this\.locale\)/);
@@ -395,7 +396,7 @@ test("restores the original focus roles and adds an accessible scroll cue", asyn
   assert.match(home, /aria-hidden="true" focusable="false"/);
   assert.match(rotatingRole, /DESENVOLVEDOR FULL-STACK/);
   assert.match(rotatingRole, /PRODUCT BUILDER/);
-  assert.match(rotatingRole, /prefers-reduced-motion: reduce/);
+  assert.match(rotatingRole, /this\.motion\.reduced\(\)/);
   assert.match(styles, /@keyframes scroll-cue/);
   assert.match(styles, /\.hero-scroll-wheel/);
   assert.match(styles, /@media \(prefers-reduced-motion: reduce\)/);
@@ -552,4 +553,62 @@ test("tells the Maxys modernization as a professional case linked from experienc
   assert.match(casePt, /Modernização do ERP Maxys/);
   assert.match(caseEn, /Maxys ERP modernization/);
   assert.match(sitemap, /https:\/\/bqtech\.com\.br\/en\/projects\/maxys/);
+});
+
+test("lets visitors reduce motion in the site and keeps effects readable", async () => {
+  const { prefersReducedMotion, localizeUrl, MOTION_STORAGE_KEY } = await import(
+    "../shared/preferences.ts"
+  );
+  const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+  const [styles, header, decode, index, home, casePage] = await Promise.all([
+    read("../app/globals.css"),
+    read("../apps/web/src/app/components/site-header.component.ts"),
+    read("../apps/web/src/app/directives/decode-text.directive.ts"),
+    read("../apps/web/src/index.html"),
+    read("../apps/web/src/app/pages/home.page.html"),
+    read("../apps/web/src/app/pages/case-study.page.html"),
+  ]);
+
+  const fakeView = (motion, systemReduced) => ({
+    document: { documentElement: { dataset: motion ? { motion } : {} } },
+    matchMedia: () => ({ matches: systemReduced }),
+  });
+  assert.equal(prefersReducedMotion(fakeView(undefined, false)), false);
+  assert.equal(prefersReducedMotion(fakeView("reduced", false)), true);
+  assert.equal(prefersReducedMotion(fakeView(undefined, true)), true);
+  assert.equal(MOTION_STORAGE_KEY, "bqtech-motion");
+
+  // The toggle is applied before first paint and mirrors every reduced-motion rule.
+  assert.match(index, /localStorage\.getItem\("bqtech-motion"\) === "reduced"/);
+  assert.match(styles, /html\[data-motion="reduced"\] \.ambient-blob/);
+  assert.match(header, /class="theme-toggle motion-toggle"/);
+  assert.match(header, /\[attr\.aria-pressed\]="motion\.siteReducedMotion\(\)"/);
+
+  // Screen readers keep the real text while the decode scramble runs.
+  assert.match(decode, /setAttribute\("aria-hidden", "true"\)/);
+  assert.doesNotMatch(decode, /nodeValue =/);
+
+  // Accessible names include the visible text; duplicate links stay out of the tab order.
+  assert.match(home, /class="project-visual-link"\s+appTilt\s+aria-hidden="true"\s+tabindex="-1"/);
+  assert.match(home, /<span class="sr-only">: \{\{ project\.title\[locale\] \}\}<\/span>/);
+  assert.doesNotMatch(casePage, /\[attr\.aria-label\]="t\.case\.next/);
+  assert.match(casePage, /<nav class="case-header"/);
+
+  assert.equal(localizeUrl("/acessibilidade", "en"), "/en/accessibility");
+  assert.equal(localizeUrl("/en/accessibility", "pt"), "/acessibilidade");
+});
+
+test("publishes a bilingual accessibility statement", async () => {
+  const read = (path) => readFile(new URL(path, import.meta.url), "utf8");
+  const [pt, en, sitemap, home] = await Promise.all([
+    read("../public/angular/acessibilidade/index.html"),
+    read("../public/angular/en/accessibility/index.html"),
+    read("../apps/web/public/sitemap.xml"),
+    read("../apps/web/src/app/pages/home.page.html"),
+  ]);
+
+  assert.match(pt, /<title>Acessibilidade — Breno Queiroz<\/title>/);
+  assert.match(en, /<title>Accessibility — Breno Queiroz<\/title>/);
+  assert.match(sitemap, /https:\/\/bqtech\.com\.br\/en\/accessibility/);
+  assert.match(home, /\[routerLink\]="accessibilityPath"/);
 });

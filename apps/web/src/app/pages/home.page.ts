@@ -21,6 +21,7 @@ import {
   projectHref,
   projects,
   resumeHref,
+  accessibilityHref,
   v2Copy,
   whatsappHref,
   type Locale,
@@ -70,6 +71,7 @@ export class HomePage {
     ? whatsappHref(this.whatsapp, this.t.contact.whatsappMessage)
     : null;
   readonly resumePath = resumeHref(this.locale);
+  readonly accessibilityPath = accessibilityHref(this.locale);
   readonly notes = engineeringNotes;
   readonly linkedinActivityUrl = LINKEDIN_ACTIVITY_URL;
   readonly activeNote = signal(0);

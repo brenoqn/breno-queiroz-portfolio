@@ -84,4 +84,16 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/projects/maxys"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/projetos/maxys"/>
   </url>
+  <url>
+    <loc>https://bqtech.com.br/acessibilidade</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bqtech.com.br/acessibilidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/acessibilidade"/>
+  </url>
+  <url>
+    <loc>https://bqtech.com.br/en/accessibility</loc>
+    <xhtml:link rel="alternate" hreflang="pt-BR" href="https://bqtech.com.br/acessibilidade"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://bqtech.com.br/en/accessibility"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://bqtech.com.br/acessibilidade"/>
+  </url>
 </urlset>

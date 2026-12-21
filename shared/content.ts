@@ -1820,6 +1820,7 @@ export const v2Copy = {
     footer: {
       note: "Design, engenharia e produto — da ideia à operação.",
       top: "Voltar ao topo",
+      accessibility: "Acessibilidade",
     },
   },
   en: {
@@ -2002,6 +2003,7 @@ export const v2Copy = {
     footer: {
       note: "Design, engineering, and product — from idea to operation.",
       top: "Back to top",
+      accessibility: "Accessibility",
     },
   },
 } as const;
@@ -2219,6 +2221,10 @@ export function resumeHref(locale: Locale) {
   return locale === "pt" ? "/curriculo" : "/en/resume";
 }
 
+export function accessibilityHref(locale: Locale) {
+  return locale === "pt" ? "/acessibilidade" : "/en/accessibility";
+}
+
 export function homeHref(locale: Locale) {
   return locale === "pt" ? "/" : "/en";
 }
@@ -2412,6 +2418,126 @@ export function resumePageSeo(locale: Locale): PageSeo {
     description: resumeDescription[locale],
     path: resumeHref(locale),
     alternatePath: resumeHref(otherLocale(locale)),
+    image: "/og.png",
+    imageAlt: title,
+  };
+}
+
+// --- Accessibility statement ---
+
+export interface AccessibilitySection {
+  title: string;
+  items: string[];
+}
+
+export interface AccessibilityStatement {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  sections: AccessibilitySection[];
+  contactTitle: string;
+  contactBody: string;
+  reviewed: string;
+  back: string;
+}
+
+/** Plain-language statement; keep it in step with what the site really does. */
+export const accessibilityStatement: Record<Locale, AccessibilityStatement> = {
+  pt: {
+    eyebrow: "Declaração de acessibilidade",
+    title: "Acessibilidade",
+    lead: "Quero que este portfólio funcione para todo mundo: com teclado, leitor de tela, zoom ou menos movimento. A meta é atender às WCAG 2.2 no nível AA.",
+    sections: [
+      {
+        title: "O que o site oferece",
+        items: [
+          "Navegação completa por teclado, com foco sempre visível e um link para pular direto ao conteúdo.",
+          "Botão “Reduzir movimento” no cabeçalho, que pausa as animações contínuas e guarda a sua escolha. Se o seu sistema já pede menos movimento, o site segue essa configuração automaticamente.",
+          "Temas escuro e claro com contraste de texto no nível AA.",
+          "Versões em português e inglês, com o idioma de cada página declarado para leitores de tela.",
+          "Imagens e diagramas com texto alternativo, e efeitos de texto que não interferem na leitura por leitores de tela.",
+          "Abas das notas de engenharia operáveis com as setas, Home e End.",
+          "Áreas de clique de pelo menos 24 px, e de 44 px em telas de toque.",
+        ],
+      },
+      {
+        title: "Como foi verificado",
+        items: [
+          "Revisão em dezembro de 2026 com a ferramenta automática axe-core e navegação somente por teclado.",
+          "Testes em desktop e mobile, nos dois temas e nos dois idiomas.",
+        ],
+      },
+      {
+        title: "Limitações conhecidas",
+        items: [
+          "Os diagramas de arquitetura são imagens: o conteúdo deles está no texto alternativo e no texto de cada case.",
+          "Links externos, como LinkedIn, GitHub e Credly, dependem da acessibilidade desses sites.",
+          "O PDF do currículo é gerado pela impressão do navegador; a versão web é a mais acessível.",
+        ],
+      },
+    ],
+    contactTitle: "Encontrou uma barreira?",
+    contactBody: "Me escreva contando a página e o que aconteceu. Vou analisar e corrigir.",
+    reviewed: "Última revisão: dezembro de 2026",
+    back: "Voltar ao início",
+  },
+  en: {
+    eyebrow: "Accessibility statement",
+    title: "Accessibility",
+    lead: "I want this portfolio to work for everyone: with a keyboard, a screen reader, zoom, or less motion. The goal is to meet WCAG 2.2 at level AA.",
+    sections: [
+      {
+        title: "What the site offers",
+        items: [
+          "Full keyboard navigation, with an always-visible focus indicator and a link to skip straight to the content.",
+          "A “Reduce motion” button in the header that pauses continuous animations and remembers your choice. If your system already asks for less motion, the site follows that setting automatically.",
+          "Dark and light themes with AA text contrast.",
+          "Portuguese and English versions, with each page's language declared for screen readers.",
+          "Text alternatives for images and diagrams, and text effects that do not get in the way of screen readers.",
+          "Engineering-note tabs that work with the arrow keys, Home, and End.",
+          "Click targets of at least 24 px, and 44 px on touch screens.",
+        ],
+      },
+      {
+        title: "How it was checked",
+        items: [
+          "Reviewed in December 2026 with the axe-core automated tool and keyboard-only navigation.",
+          "Tested on desktop and mobile, in both themes and both languages.",
+        ],
+      },
+      {
+        title: "Known limitations",
+        items: [
+          "Architecture diagrams are images: their content is in the text alternative and in each case study's text.",
+          "External links, such as LinkedIn, GitHub, and Credly, depend on those sites' accessibility.",
+          "The résumé PDF comes from the browser's print dialog; the web version is the most accessible one.",
+        ],
+      },
+    ],
+    contactTitle: "Found a barrier?",
+    contactBody: "Write to me with the page and what happened. I will look into it and fix it.",
+    reviewed: "Last reviewed: December 2026",
+    back: "Back to home",
+  },
+};
+
+const accessibilityDescription: LocalizedText = {
+  pt: "Declaração de acessibilidade do portfólio de Breno Queiroz: o que o site oferece, como foi verificado e como relatar uma barreira.",
+  en: "Accessibility statement for Breno Queiroz's portfolio: what the site offers, how it was checked, and how to report a barrier.",
+};
+
+export function accessibilityPageSeo(locale: Locale): PageSeo {
+  const title =
+    locale === "pt"
+      ? "Acessibilidade — Breno Queiroz"
+      : "Accessibility — Breno Queiroz";
+
+  return {
+    locale,
+    title,
+    description: accessibilityDescription[locale],
+    path: accessibilityHref(locale),
+    alternatePath: accessibilityHref(otherLocale(locale)),
     image: "/og.png",
     imageAlt: title,
   };
