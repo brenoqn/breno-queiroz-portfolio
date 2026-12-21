@@ -42,7 +42,8 @@ export class ResumePage {
   readonly profile = resumeProfile;
   readonly contact = contactChannels;
   readonly experience = experience.filter((item) => item.published);
-  readonly projects = projects;
+  /** Professional cases already appear under experience. */
+  readonly projects = projects.filter((project) => project.origin !== "professional");
   readonly skills = capabilityGroups;
   readonly linkedinLabel = displayUrl(contactChannels.linkedinUrl);
   readonly githubLabel = displayUrl(contactChannels.githubUrl);

@@ -3346,6 +3346,29 @@ main[tabindex="-1"] {
   color: var(--accent);
 }
 
+/* Link from a role to its case study; sits beside the details toggle. */
+.experience-case-link {
+  align-items: center;
+  border: 1px solid var(--line-bright);
+  color: var(--foreground);
+  display: inline-flex;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  gap: 0.5rem;
+  letter-spacing: 0.1em;
+  margin-left: auto;
+  min-height: 44px;
+  padding: 0 1rem;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: border-color 180ms ease, color 180ms ease;
+}
+
+.experience-case-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
 /* Capabilities as an evidence matrix: capability × where it was applied. */
 .capability-matrix {
   margin-top: clamp(3rem, 7vw, 6rem);
@@ -4234,8 +4257,10 @@ main[tabindex="-1"] {
     gap: 1.25rem;
   }
 
-  .experience-toggle {
+  .experience-toggle,
+  .experience-case-link {
     justify-content: center;
+    margin-left: 0;
     width: 100%;
   }
 

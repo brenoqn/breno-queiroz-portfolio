@@ -31,6 +31,12 @@ export interface Project {
   slug: string;
   index: string;
   featured?: boolean;
+  /**
+   * "professional": a case from a past role, told at the architecture level
+   * (no internal screens, client names, or metrics). It stays out of the
+   * résumé's project list because the role already appears under experience.
+   */
+  origin?: "product" | "professional";
   category: LocalizedText;
   title: LocalizedText;
   summary: LocalizedText;
@@ -85,6 +91,8 @@ export interface ExperienceEntry {
   outcome?: LocalizedText;
   /** Main projects inside the role, shown in the details and on the résumé. */
   highlights?: ExperienceHighlight[];
+  /** Slug of a published case study that tells this role in depth. */
+  caseSlug?: string;
   technologies: string[];
   published: boolean;
 }
@@ -1068,6 +1076,246 @@ export const projects: Project[] = [
       },
     ],
   },
+  {
+    slug: "maxys",
+    index: "05",
+    origin: "professional",
+    category: {
+      pt: "Experiência profissional · Modernização de ERP",
+      en: "Professional experience · ERP modernization",
+    },
+    title: {
+      pt: "Modernização do ERP Maxys",
+      en: "Maxys ERP modernization",
+    },
+    summary: {
+      pt: "Migração de módulos de um ERP em Oracle Forms para Angular e Spring Boot, com micro frontends e bibliotecas compartilhadas, sem parar a operação dos clientes.",
+      en: "Migrating modules of an Oracle Forms ERP to Angular and Spring Boot, with micro frontends and shared libraries, without stopping customer operations.",
+    },
+    problem: {
+      pt: "Processos críticos de contratos, faturamento e serviços dependiam de telas em Oracle Forms, difíceis de evoluir, testar e integrar.",
+      en: "Critical contract, billing, and service processes depended on Oracle Forms screens that were hard to evolve, test, and integrate.",
+    },
+    contribution: {
+      pt: "Desenvolvimento ponta a ponta de módulos em Angular e Spring Boot, APIs REST, componentes e bibliotecas reutilizáveis e evolução da arquitetura de micro frontends.",
+      en: "End-to-end development of Angular and Spring Boot modules, REST APIs, reusable components and libraries, and evolution of the micro frontend architecture.",
+    },
+    status: {
+      pt: "Maxicon Sistemas · 2024 — 2026",
+      en: "Maxicon Sistemas · 2024 — 2026",
+    },
+    statusDescription: {
+      pt: "Case de uma experiência profissional encerrada, contado em nível de arquitetura e decisão.",
+      en: "A case from a completed role, told at the level of architecture and decisions.",
+    },
+    currentState: {
+      pt: "Sem telas internas, nomes de clientes ou métricas da empresa: o foco é o problema, as decisões técnicas e os trade-offs da modernização.",
+      en: "No internal screens, client names, or company metrics: the focus is the problem, the technical decisions, and the trade-offs of the modernization.",
+    },
+    technologies: ["Angular", "Java", "Spring Boot", "Oracle", "Micro Frontends", "REST APIs", "Nexus"],
+    visual: {
+      src: {
+        pt: "/diagrams/maxys-modernization-pt.svg",
+        en: "/diagrams/maxys-modernization-en.svg",
+      },
+      kind: "diagram",
+      alt: {
+        pt: "Diagrama da modernização: telas legadas em Oracle Forms dão lugar, módulo a módulo, a micro frontends Angular montados em um shell, com componentes publicados no Nexus, consumindo APIs REST em Spring Boot sobre o mesmo banco Oracle.",
+        en: "Modernization diagram: legacy Oracle Forms screens are replaced, module by module, by Angular micro frontends mounted in a shell, with components published to Nexus, consuming Spring Boot REST APIs over the same Oracle database.",
+      },
+    },
+    context: {
+      pt: "ERP usado por empresas em processos de contratos, faturamento, serviços e operações. A modernização acontecia com o sistema em uso, convivendo com a base legada.",
+      en: "An ERP used by companies for contracts, billing, services, and operations. The modernization happened while the system was in use, alongside the legacy base.",
+    },
+    role: {
+      pt: "Software Engineer (Angular / Java), da análise à implantação",
+      en: "Software Engineer (Angular / Java), from analysis to deployment",
+    },
+    challenge: {
+      pt: "Trocar a tecnologia sem trocar o comportamento: cada módulo novo precisava preservar regras de negócio que existiam só no código legado.",
+      en: "Change the technology without changing the behavior: every new module had to preserve business rules that lived only in the legacy code.",
+    },
+    architectureSummary: {
+      pt: "Módulos Angular independentes, organizados como micro frontends, consomem APIs REST em Java e Spring Boot sobre o banco Oracle existente. Componentes e utilitários comuns viram bibliotecas versionadas no Nexus, para que cada módulo siga o mesmo padrão visual e técnico sem copiar código.",
+      en: "Independent Angular modules, organized as micro frontends, consume Java and Spring Boot REST APIs over the existing Oracle database. Shared components and utilities become versioned libraries in Nexus, so every module follows the same visual and technical standard without copying code.",
+    },
+    constraints: [
+      {
+        pt: "O sistema legado continuava em produção durante a migração.",
+        en: "The legacy system stayed in production during the migration.",
+      },
+      {
+        pt: "Regras de negócio críticas estavam documentadas apenas no código antigo.",
+        en: "Critical business rules were documented only in the old code.",
+      },
+      {
+        pt: "Vários módulos evoluindo em paralelo precisavam manter consistência visual e técnica.",
+        en: "Several modules evolving in parallel had to stay visually and technically consistent.",
+      },
+    ],
+    decisions: [
+      {
+        index: "01",
+        title: { pt: "Regras antes das telas", en: "Rules before screens" },
+        description: {
+          pt: "Levantar o comportamento do legado antes de redesenhar a interface, em vez de copiar telas antigas às cegas.",
+          en: "Map the legacy behavior before redesigning the interface, instead of copying old screens blindly.",
+        },
+      },
+      {
+        index: "02",
+        title: { pt: "Fatias verticais", en: "Vertical slices" },
+        description: {
+          pt: "Migrar por módulo de negócio, da tela à API, para entregar valor e validar cada parte sem um big bang.",
+          en: "Migrate by business module, from screen to API, to deliver value and validate each part without a big bang.",
+        },
+      },
+      {
+        index: "03",
+        title: { pt: "Micro frontends", en: "Micro frontends" },
+        description: {
+          pt: "Módulos com ciclos próprios, aceitando a complexidade extra de integração em troca de autonomia e releases independentes.",
+          en: "Modules with their own cycles, accepting extra integration complexity in exchange for autonomy and independent releases.",
+        },
+      },
+      {
+        index: "04",
+        title: { pt: "Bibliotecas compartilhadas", en: "Shared libraries" },
+        description: {
+          pt: "Componentes e padrões publicados no Nexus como pacotes versionados, para reaproveitar sem acoplar os módulos.",
+          en: "Components and standards published to Nexus as versioned packages, to reuse without coupling the modules.",
+        },
+      },
+    ],
+    evidence: [
+      {
+        pt: "Módulos de contratos, faturamento e serviços evoluídos em Angular, Java, Spring Boot e Oracle.",
+        en: "Contract, billing, and service modules evolved in Angular, Java, Spring Boot, and Oracle.",
+      },
+      {
+        pt: "APIs REST e bibliotecas de componentes reutilizadas entre módulos.",
+        en: "REST APIs and component libraries reused across modules.",
+      },
+      {
+        pt: "Participação em todo o ciclo: análise, implementação, troubleshooting, homologação e implantação.",
+        en: "Involvement in the whole cycle: analysis, implementation, troubleshooting, validation, and deployment.",
+      },
+    ],
+    evidenceSummary: {
+      pt: "Evidência descrita em nível de arquitetura: telas, clientes e números internos ficam fora por confidencialidade.",
+      en: "Evidence described at the architecture level: screens, clients, and internal figures are left out for confidentiality.",
+    },
+    limitations: [
+      {
+        pt: "Sem capturas de tela nem acesso ao sistema, que é privado.",
+        en: "No screenshots or system access, since the system is private.",
+      },
+      {
+        pt: "A modernização é um esforço de equipe; o case descreve a minha parte nele.",
+        en: "The modernization is a team effort; this case describes my part in it.",
+      },
+    ],
+    nextSteps: [
+      {
+        index: "01",
+        title: { pt: "Padrões vivos", en: "Living standards" },
+        description: {
+          pt: "Bibliotecas compartilhadas só funcionam com versionamento claro e donos definidos.",
+          en: "Shared libraries only work with clear versioning and defined owners.",
+        },
+      },
+      {
+        index: "02",
+        title: { pt: "Testes no contrato", en: "Contract tests" },
+        description: {
+          pt: "Proteger as regras migradas com testes na fronteira entre front-end e API.",
+          en: "Protect migrated rules with tests at the boundary between front end and API.",
+        },
+      },
+      {
+        index: "03",
+        title: { pt: "Medir a migração", en: "Measure the migration" },
+        description: {
+          pt: "Acompanhar quanto do legado ainda está em uso para decidir a próxima fatia.",
+          en: "Track how much of the legacy is still in use to decide the next slice.",
+        },
+      },
+    ],
+    vision: {
+      pt: "Levar essa forma de modernizar, regra antes de tela e fatias pequenas, para outros sistemas legados.",
+      en: "Bring this way of modernizing, rules before screens and small slices, to other legacy systems.",
+    },
+    outcome: {
+      pt: "Maior modularidade, reutilização e confiabilidade na evolução de funcionalidades essenciais do ERP.",
+      en: "Greater modularity, reuse, and reliability while evolving essential ERP capabilities.",
+    },
+    learning: {
+      pt: "Modernizar legado não é reescrever telas: é entender as regras de negócio e migrar em fatias que o negócio consegue validar.",
+      en: "Legacy modernization is not a UI rewrite: it is understanding the business rules and migrating in slices the business can validate.",
+    },
+    process: [
+      {
+        index: "01",
+        title: { pt: "Análise", en: "Analysis" },
+        description: {
+          pt: "Entender o fluxo de negócio e as regras do módulo legado.",
+          en: "Understand the business flow and the rules of the legacy module.",
+        },
+      },
+      {
+        index: "02",
+        title: { pt: "API", en: "API" },
+        description: {
+          pt: "Expor as regras em APIs REST com Java e Spring Boot.",
+          en: "Expose the rules through Java and Spring Boot REST APIs.",
+        },
+      },
+      {
+        index: "03",
+        title: { pt: "Interface", en: "Interface" },
+        description: {
+          pt: "Construir o módulo em Angular com as bibliotecas compartilhadas.",
+          en: "Build the module in Angular with the shared libraries.",
+        },
+      },
+      {
+        index: "04",
+        title: { pt: "Implantação", en: "Deployment" },
+        description: {
+          pt: "Homologar com o negócio, implantar e acompanhar em produção.",
+          en: "Validate with the business, deploy, and follow up in production.",
+        },
+      },
+    ],
+    coverFlow: [
+      {
+        index: "01",
+        label: { pt: "Legado", en: "Legacy" },
+        value: { pt: "Oracle Forms", en: "Oracle Forms" },
+      },
+      {
+        index: "02",
+        label: { pt: "Regras", en: "Rules" },
+        value: { pt: "Análise do negócio", en: "Business analysis" },
+      },
+      {
+        index: "03",
+        label: { pt: "API", en: "API" },
+        value: { pt: "Spring Boot", en: "Spring Boot" },
+      },
+      {
+        index: "04",
+        label: { pt: "Interface", en: "Interface" },
+        value: { pt: "Micro frontends", en: "Micro frontends" },
+      },
+      {
+        index: "05",
+        label: { pt: "Padrão", en: "Standard" },
+        value: { pt: "Bibliotecas no Nexus", en: "Libraries in Nexus" },
+      },
+    ],
+  },
 ];
 
 export const experience: ExperienceEntry[] = [
@@ -1164,6 +1412,7 @@ export const experience: ExperienceEntry[] = [
       en: "Greater modularity, reuse, and reliability while evolving essential ERP capabilities.",
     },
     technologies: ["Angular", "Java", "Spring Boot", "Oracle", "REST APIs", "Micro Frontends"],
+    caseSlug: "maxys",
     published: true,
   },
   {
@@ -1443,6 +1692,7 @@ export const v2Copy = {
       present: "Atual",
       showDetails: "Ver detalhes",
       hideDetails: "Ocultar detalhes",
+      openCase: "Ler o case",
       highlights: "Projetos principais",
     },
     capabilities: {
@@ -1496,7 +1746,7 @@ export const v2Copy = {
       },
       facts: [
         { value: "5+", label: "anos de experiência" },
-        { value: "4", label: "cases publicados" },
+        { value: "5", label: "cases publicados" },
         { value: "ADS", label: "formação · 2022" },
         { value: "3", label: "idiomas · PT, EN, ES" },
       ],
@@ -1624,6 +1874,7 @@ export const v2Copy = {
       present: "Present",
       showDetails: "Show details",
       hideDetails: "Hide details",
+      openCase: "Read the case study",
       highlights: "Key projects",
     },
     capabilities: {
@@ -1677,7 +1928,7 @@ export const v2Copy = {
       },
       facts: [
         { value: "5+", label: "years of experience" },
-        { value: "4", label: "published case studies" },
+        { value: "5", label: "published case studies" },
         { value: "ADS", label: "degree · 2022" },
         { value: "3", label: "languages · PT, EN, ES" },
       ],

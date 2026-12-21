@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750" role="img">
+<defs><pattern id="g" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#6dff4b" stroke-opacity="0.05"/></pattern>
+<marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#6dff4b"/></marker>
+<marker id="am" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#94a09a"/></marker>
+<radialGradient id="glow" cx="0.8" cy="0.15" r="0.6"><stop offset="0" stop-color="#6dff4b" stop-opacity="0.10"/><stop offset="1" stop-color="#6dff4b" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="750" fill="#050806"/><rect width="1200" height="750" fill="url(#g)"/><rect width="1200" height="750" fill="url(#glow)"/>
+<rect x="0" y="0" width="1200" height="3" fill="#6dff4b"/>
+<text x="56" y="70" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="15" letter-spacing="3" fill="#6dff4b">MAXYS · MODERNIZAÇÃO</text>
+<text x="56" y="100" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="19" fill="#94a09a">De Oracle Forms para Angular e Spring Boot, módulo a módulo</text>
+<text x="56" y="150" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="3" fill="#304436">EXECUÇÃO</text>
+<rect x="56" y="166" width="280" height="150" fill="#050806" stroke="#94a09a" stroke-width="1.5" stroke-dasharray="7 6"/>
+<text x="76" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#94a09a">LEGADO</text>
+<text x="76" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#94a09a">Oracle Forms</text>
+<text x="76" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Telas em substituição</text>
+<text x="76" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Regras no código antigo</text>
+<rect x="440" y="166" width="360" height="150" fill="#0c120e" stroke="#6dff4b" stroke-width="1.5"/>
+<rect x="440" y="166" width="360" height="3" fill="#6dff4b"/>
+<text x="460" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">INTERFACE</text>
+<text x="460" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Micro frontends</text>
+<text x="460" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Angular · módulos independentes</text>
+<text x="460" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Contratos · Faturamento · Serviços</text>
+<rect x="884" y="166" width="260" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="904" y="200" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">API</text>
+<text x="904" y="232" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Spring Boot</text>
+<text x="904" y="262" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Java · APIs REST</text>
+<text x="904" y="286" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Regras de negócio</text>
+<path d="M336 241L436 241" stroke="#94a09a" stroke-width="1.6" fill="none" stroke-dasharray="7 6" marker-end="url(#am)"/>
+<text x="386" y="231" text-anchor="middle" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#94a09a">fatia a fatia</text>
+<path d="M800 241L880 241" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="840" y="231" text-anchor="middle" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#94a09a">REST</text>
+<line x1="56" y1="390" x2="1144" y2="390" stroke="#1c2a21"/>
+<text x="56" y="426" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="3" fill="#304436">BASE COMPARTILHADA</text>
+<rect x="440" y="442" width="360" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="460" y="476" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">NEXUS</text>
+<text x="460" y="508" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Bibliotecas</text>
+<text x="460" y="538" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Componentes e padrões</text>
+<text x="460" y="562" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Pacotes versionados</text>
+<rect x="884" y="442" width="260" height="150" fill="#0c120e" stroke="#304436" stroke-width="1.5"/>
+<text x="904" y="476" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="12" letter-spacing="2" fill="#6dff4b">DADOS</text>
+<text x="904" y="508" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="24" font-weight="700" fill="#f3f7f2">Oracle</text>
+<text x="904" y="538" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Banco existente</text>
+<text x="904" y="562" font-family="'Space Grotesk','Segoe UI','Helvetica Neue',Arial,sans-serif" font-size="16" fill="#94a09a">Legado e APIs</text>
+<path d="M620 442L620 320" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="632" y="372" text-anchor="start" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#94a09a">reuso</text>
+<path d="M1014 316L1014 438" stroke="#6dff4b" stroke-width="1.6" fill="none" marker-end="url(#a)"/>
+<text x="1026" y="372" text-anchor="start" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#94a09a">JDBC</text>
+<path d="M196 316L196 640L1014 640L1014 596" stroke="#94a09a" stroke-width="1.6" fill="none" stroke-dasharray="7 6" marker-end="url(#am)"/>
+<rect x="230" y="626" width="251.6" height="26" fill="#050806"/>
+<text x="238" y="644" text-anchor="start" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="11" fill="#94a09a">mesmo banco durante a transição</text>
+<line x1="56" y1="704" x2="96" y2="704" stroke="#6dff4b" stroke-width="2"/>
+<text x="108" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">nova arquitetura</text>
+<line x1="300" y1="704" x2="340" y2="704" stroke="#94a09a" stroke-width="2" stroke-dasharray="7 6"/>
+<text x="352" y="709" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" fill="#94a09a">legado em substituição</text>
+<text x="1144" y="709" text-anchor="end" font-family="'Space Mono','DejaVu Sans Mono','Courier New',monospace" font-size="13" letter-spacing="2" fill="#304436">BQTECH</text>
+</svg>
