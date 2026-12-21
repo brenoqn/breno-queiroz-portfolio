@@ -10,6 +10,7 @@ import { join, resolve } from "node:path";
 
 import {
   SITE_ORIGIN,
+  accessibilityPageSeo,
   casePageSeo,
   homePageSeo,
   projects,
@@ -90,6 +91,8 @@ const pages = [
   homePageSeo("en"),
   resumePageSeo("pt"),
   resumePageSeo("en"),
+  accessibilityPageSeo("pt"),
+  accessibilityPageSeo("en"),
   ...projects.flatMap((project) => [
     casePageSeo(project, "pt"),
     casePageSeo(project, "en"),

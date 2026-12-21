@@ -17,6 +17,7 @@ import {
   type Locale,
 } from "../../../../../shared/content";
 import { LocaleService } from "../services/locale.service";
+import { MotionService } from "../services/motion.service";
 import { ThemeService } from "../services/theme.service";
 import { WordmarkComponent } from "./wordmark.component";
 
@@ -54,12 +55,33 @@ import { WordmarkComponent } from "./wordmark.component";
         <a
           class="language-switch"
           [routerLink]="languagePath"
-          [attr.aria-label]="t.nav.languageLabel"
+          [attr.aria-label]="t.nav.language + ' — ' + t.nav.languageLabel"
           (click)="selectLocale()"
         >
           {{ t.nav.language }}
           <span aria-hidden="true">↗</span>
         </a>
+
+        @if (!motion.systemReduced()) {
+          <button
+            class="theme-toggle motion-toggle"
+            type="button"
+            [attr.aria-label]="motionLabel"
+            [attr.aria-pressed]="motion.siteReducedMotion()"
+            [attr.title]="motionLabel"
+            (click)="motion.toggle()"
+          >
+            @if (motion.siteReducedMotion()) {
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M8 5.5v13l10-6.5Z"></path>
+              </svg>
+            } @else {
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                <path d="M9 5.5v13M15 5.5v13"></path>
+              </svg>
+            }
+          </button>
+        }
 
         <button
           class="theme-toggle"
@@ -133,6 +155,7 @@ export class SiteHeaderComponent {
   readonly menuOpen = signal(false);
   readonly activeSection = signal<string | null>(null);
   readonly themeService = inject(ThemeService);
+  readonly motion = inject(MotionService);
 
   private readonly document = inject(DOCUMENT);
   private readonly localeService = inject(LocaleService);
@@ -205,6 +228,11 @@ export class SiteHeaderComponent {
     return this.themeService.theme() === "dark"
       ? this.t.nav.lightThemeLabel
       : this.t.nav.darkThemeLabel;
+  }
+
+  /** Same label in both states; aria-pressed tells whether motion is reduced. */
+  get motionLabel(): string {
+    return this.locale === "pt" ? "Reduzir movimento" : "Reduce motion";
   }
 
   get skipLabel(): string {

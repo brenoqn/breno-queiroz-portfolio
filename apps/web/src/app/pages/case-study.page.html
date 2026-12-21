@@ -1,12 +1,12 @@
 <div class="case-shell" [attr.lang]="t.htmlLang">
   <div class="reading-progress" aria-hidden="true"></div>
   <app-site-header [locale]="locale" [currentProjectSlug]="project.slug" />
-  <div class="case-header">
+  <nav class="case-header" [attr.aria-label]="t.case.back">
     <a class="back-link" [routerLink]="backPath" fragment="projetos">
       <span aria-hidden="true">←</span>
       {{ t.case.back }}
     </a>
-  </div>
+  </nav>
 
   <main id="conteudo" tabindex="-1">
     <section class="case-hero">
@@ -263,7 +263,6 @@
       class="next-case"
       appReveal
       [routerLink]="nextProjectPath"
-      [attr.aria-label]="t.case.next + ': ' + nextProject.title[locale]"
     >
       <span>{{ t.case.next }}</span>
       <strong>{{ nextProject.title[locale] }}</strong>

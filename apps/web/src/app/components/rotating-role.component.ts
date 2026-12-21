@@ -2,12 +2,13 @@ import { DOCUMENT } from "@angular/common";
 import {
   ChangeDetectionStrategy,
   Component,
+  effect,
   inject,
   Input,
   OnDestroy,
-  OnInit,
   signal
 } from "@angular/core";
+import { MotionService } from "../services/motion.service";
 
 import type { Locale } from "../../../../../shared/content";
 
@@ -34,12 +35,13 @@ const roles: Record<Locale, readonly string[]> = {
   `,
   changeDetection: ChangeDetectionStrategy.OnPush
 })
-export class RotatingRoleComponent implements OnInit, OnDestroy {
+export class RotatingRoleComponent implements OnDestroy {
   @Input({ required: true }) locale!: Locale;
 
   readonly displayedRole = signal("");
 
   private readonly document = inject(DOCUMENT);
+  private readonly motion = inject(MotionService);
   private activeRoles: readonly string[] = [];
   private roleIndex = 0;
   private characterIndex = 0;
@@ -55,24 +57,43 @@ export class RotatingRoleComponent implements OnInit, OnDestroy {
     return `${label}: ${this.activeRoles.join(", ")}`;
   }
 
-  ngOnInit(): void {
-    this.activeRoles = roles[this.locale];
-    const view = this.document.defaultView;
+  ngOnDestroy(): void {
+    this.stop();
+  }
 
-    if (!view || view.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      this.displayedRole.set(this.activeRoles[0]);
+  /** Types the roles while motion is on; shows one still role otherwise. */
+  private readonly motionEffect = effect(() => {
+    const reduced = this.motion.reduced();
+
+    if (!this.locale) {
       return;
     }
 
-    this.tick();
-  }
+    this.activeRoles = roles[this.locale];
 
-  ngOnDestroy(): void {
+    this.stop();
+
+    if (reduced || !this.document.defaultView) {
+      this.characterIndex = 0;
+      this.deleting = false;
+      this.displayedRole.set(this.activeRoles[this.roleIndex]);
+      return;
+    }
+
+    this.displayedRole.set(this.activeRoles[this.roleIndex]);
+    this.characterIndex = this.activeRoles[this.roleIndex].length;
+    this.deleting = true;
+    this.schedule(1500);
+  });
+
+  private stop(): void {
     const view = this.document.defaultView;
 
     if (view && this.timerId !== null) {
       view.clearTimeout(this.timerId);
     }
+
+    this.timerId = null;
   }
 
   private tick(): void {

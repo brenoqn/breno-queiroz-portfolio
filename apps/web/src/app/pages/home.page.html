@@ -50,7 +50,7 @@
         class="hero-scroll-cue"
         [routerLink]="homePath"
         fragment="projetos"
-        [attr.aria-label]="t.hero.scrollLabel"
+        [attr.aria-label]="t.hero.scroll + ' — ' + t.hero.scrollLabel"
       >
         <svg viewBox="0 0 28 44" aria-hidden="true" focusable="false">
           <rect x="3.5" y="1.5" width="21" height="31" rx="10.5"></rect>
@@ -78,9 +78,10 @@
             <a
               class="project-visual-link"
               appTilt
+              aria-hidden="true"
+              tabindex="-1"
               [style.view-transition-name]="'case-cover-' + project.slug"
               [routerLink]="projectPath(project.slug)"
-              [attr.aria-label]="t.work.open + ': ' + project.title[locale]"
             >
               <app-project-visual [project]="project" [locale]="locale" />
             </a>
@@ -122,7 +123,8 @@
                   }
                 </ul>
                 <a class="project-link-v2" [routerLink]="projectPath(project.slug)">
-                  {{ t.work.open }} <span aria-hidden="true">↗</span>
+                  {{ t.work.open }}<span class="sr-only">: {{ project.title[locale] }}</span>
+                  <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </div>
@@ -413,7 +415,7 @@
           </div>
 
           @if (currentNote(); as note) {
-            <article
+            <div
               class="notes-panel"
               id="note-panel"
               role="tabpanel"
@@ -438,7 +440,7 @@
               <a class="notes-cta" [href]="linkedinActivityUrl" target="_blank" rel="noopener noreferrer">
                 {{ t.about.notes.cta }} <span aria-hidden="true">↗</span>
               </a>
-            </article>
+            </div>
           }
         </div>
       </div>
@@ -520,6 +522,7 @@
         <a [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         <a [href]="githubUrl" target="_blank" rel="noopener noreferrer">GitHub</a>
         <a [routerLink]="resumePath">{{ t.nav.resume }}</a>
+        <a [routerLink]="accessibilityPath">{{ t.footer.accessibility }}</a>
         <a [routerLink]="locale === 'pt' ? '/en' : '/'">{{ t.nav.language }}</a>
         <a [routerLink]="homePath" fragment="top">{{ t.footer.top }} ↑</a>
       </nav>

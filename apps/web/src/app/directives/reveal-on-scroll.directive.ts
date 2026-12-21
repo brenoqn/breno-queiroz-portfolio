@@ -6,6 +6,7 @@ import {
   NgZone,
   OnDestroy
 } from "@angular/core";
+import { prefersReducedMotion } from "../../../../../shared/preferences";
 
 @Directive({
   selector: "[appReveal]",
@@ -24,7 +25,7 @@ export class RevealOnScrollDirective implements AfterViewInit, OnDestroy {
     if (
       !view ||
       !("IntersectionObserver" in view) ||
-      view.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion(view)
     ) {
       this.show();
       return;

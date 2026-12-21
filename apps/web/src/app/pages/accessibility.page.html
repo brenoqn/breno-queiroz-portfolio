@@ -1,0 +1,46 @@
+<div class="site-shell a11y-shell" [attr.lang]="t.htmlLang">
+  <app-site-header [locale]="locale" [alternatePath]="alternatePath" />
+
+  <main id="conteudo" class="a11y-main" tabindex="-1">
+    <div class="section-frame a11y-frame">
+      <a class="back-link" [routerLink]="homePath">
+        <span aria-hidden="true">←</span>
+        {{ a.back }}
+      </a>
+
+      <header class="a11y-head">
+        <p class="eyebrow">{{ a.eyebrow }}</p>
+        <h1>{{ a.title }}</h1>
+        <p class="a11y-lead">{{ a.lead }}</p>
+      </header>
+
+      @for (section of a.sections; track section.title; let index = $index) {
+        <section class="a11y-section" [attr.aria-labelledby]="'a11y-section-' + index">
+          <h2 [id]="'a11y-section-' + index">
+            <span aria-hidden="true">0{{ index + 1 }}</span>
+            {{ section.title }}
+          </h2>
+          <ul>
+            @for (item of section.items; track item) {
+              <li>{{ item }}</li>
+            }
+          </ul>
+        </section>
+      }
+
+      <section class="a11y-section a11y-contact" aria-labelledby="a11y-contact">
+        <h2 id="a11y-contact">
+          <span aria-hidden="true">0{{ a.sections.length + 1 }}</span>
+          {{ a.contactTitle }}
+        </h2>
+        <p>{{ a.contactBody }}</p>
+        <a class="button button-primary" [href]="'mailto:' + email">
+          {{ email }}
+          <span aria-hidden="true">↗</span>
+        </a>
+      </section>
+
+      <p class="a11y-reviewed">{{ a.reviewed }}</p>
+    </div>
+  </main>
+</div>

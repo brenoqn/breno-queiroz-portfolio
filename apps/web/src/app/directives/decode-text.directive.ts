@@ -6,15 +6,18 @@ import {
   NgZone,
   OnDestroy,
 } from "@angular/core";
+import { prefersReducedMotion } from "../../../../../shared/preferences";
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#_";
 const DURATION_MS = 420;
 
 /**
  * Terminal-style "decode": when the element first enters the viewport, its
- * characters scramble and resolve left to right. Only text node values are
- * swapped (Angular keeps ownership of the nodes) and the original text is
- * restored at the end. Skipped entirely with prefers-reduced-motion.
+ * characters scramble and resolve left to right. The scramble runs in an
+ * aria-hidden overlay on top of the (transparent) real text, so screen readers
+ * and the DOM always hold the final words. Used on monospace eyebrows, where
+ * the overlay wraps exactly like the text below it. Skipped when motion is
+ * reduced (system setting or the site's motion toggle).
  */
 @Directive({ selector: "[appDecode]" })
 export class DecodeTextDirective implements AfterViewInit, OnDestroy {
@@ -22,8 +25,7 @@ export class DecodeTextDirective implements AfterViewInit, OnDestroy {
   private readonly zone = inject(NgZone);
   private observer: IntersectionObserver | null = null;
   private frameId: number | null = null;
-  private nodes: Text[] = [];
-  private originals: string[] = [];
+  private overlay: HTMLSpanElement | null = null;
 
   ngAfterViewInit(): void {
     const host = this.element.nativeElement;
@@ -32,7 +34,7 @@ export class DecodeTextDirective implements AfterViewInit, OnDestroy {
     if (
       !view ||
       !("IntersectionObserver" in view) ||
-      view.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion(view)
     ) {
       return;
     }
@@ -59,45 +61,39 @@ export class DecodeTextDirective implements AfterViewInit, OnDestroy {
 
   private start(view: Window): void {
     const host = this.element.nativeElement;
-    const walker = host.ownerDocument.createTreeWalker(
-      host,
-      NodeFilter.SHOW_TEXT,
-    );
+    const original = host.textContent ?? "";
 
-    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
-      if (node.nodeValue?.trim()) {
-        this.nodes.push(node as Text);
-        this.originals.push(node.nodeValue);
-      }
-    }
-
-    const total = this.originals.reduce((sum, text) => sum + text.length, 0);
-
-    if (total === 0) {
+    if (!original.trim() || prefersReducedMotion(view)) {
       return;
     }
 
+    const overlay = host.ownerDocument.createElement("span");
+    overlay.className = "decode-overlay";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.style.color = view.getComputedStyle(host).color;
+    overlay.textContent = original;
+    host.classList.add("is-decoding");
+    host.appendChild(overlay);
+    this.overlay = overlay;
+
+    const total = original.length;
     const startedAt = view.performance.now();
 
     const render = (now: number) => {
       const progress = Math.min(1, (now - startedAt) / DURATION_MS);
       let revealed = Math.floor(progress * total);
+      let next = "";
 
-      this.nodes.forEach((node, index) => {
-        const original = this.originals[index];
-        let next = "";
-
-        for (const character of original) {
-          if (revealed > 0 || !/[\p{L}\p{N}]/u.test(character)) {
-            next += character;
-          } else {
-            next += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
-          }
-          revealed -= 1;
+      for (const character of original) {
+        if (revealed > 0 || !/[\p{L}\p{N}]/u.test(character)) {
+          next += character;
+        } else {
+          next += GLYPHS[Math.floor(Math.random() * GLYPHS.length)];
         }
+        revealed -= 1;
+      }
 
-        node.nodeValue = next;
-      });
+      overlay.textContent = next;
 
       if (progress < 1) {
         this.frameId = view.requestAnimationFrame(render);
@@ -111,17 +107,16 @@ export class DecodeTextDirective implements AfterViewInit, OnDestroy {
   }
 
   private stop(): void {
-    const view = this.element.nativeElement.ownerDocument.defaultView;
+    const host = this.element.nativeElement;
+    const view = host.ownerDocument.defaultView;
 
     if (this.frameId !== null) {
       view?.cancelAnimationFrame(this.frameId);
       this.frameId = null;
     }
 
-    this.nodes.forEach((node, index) => {
-      node.nodeValue = this.originals[index];
-    });
-    this.nodes = [];
-    this.originals = [];
+    this.overlay?.remove();
+    this.overlay = null;
+    host.classList.remove("is-decoding");
   }
 }

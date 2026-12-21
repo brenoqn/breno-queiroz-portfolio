@@ -7,6 +7,7 @@ import {
   NgZone,
   OnDestroy
 } from "@angular/core";
+import { prefersReducedMotion } from "../../../../../shared/preferences";
 
 @Component({
   selector: "app-ambient-motion",
@@ -34,7 +35,7 @@ export class AmbientMotionComponent implements AfterViewInit, OnDestroy {
 
     if (
       !view ||
-      view.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion(view)
     ) {
       return;
     }

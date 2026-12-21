@@ -6,6 +6,7 @@ import {
   NgZone,
   OnDestroy,
 } from "@angular/core";
+import { prefersReducedMotion } from "../../../../../shared/preferences";
 
 const MAX_TILT_DEG = 3;
 
@@ -31,7 +32,7 @@ export class TiltDirective implements AfterViewInit, OnDestroy {
     if (
       !view ||
       !view.matchMedia("(hover: hover) and (pointer: fine)").matches ||
-      view.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion(view)
     ) {
       return;
     }
